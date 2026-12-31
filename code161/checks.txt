@@ -1,0 +1,5 @@
+MATCH hasse4
+MATCH twovertices
+MATCH cycleflags
+MATCH squarezero
+PASS on 4 programs.

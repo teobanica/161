@@ -1,0 +1,7 @@
+Dimensions 1 to 7, ordered pairs with equal vertex dimensions
+order  arrays  pairs  feasible
+2 119 665 279
+3 684 9554 2836
+4 2129 38271 10785
+Conjugate vertices, orders 2 to 9, dimensions per vertex 1 to 20, index 1
+Partitions checked 10057

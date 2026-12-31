@@ -1,0 +1,4 @@
+F3 n=1: 2 pairs, 2 semisimple and 0 nonsemisimple orbits
+F3 n=2: 62 pairs, 3 semisimple and 2 nonsemisimple orbits
+F3 n=3: 3980 pairs, 4 semisimple and 4 nonsemisimple orbits
+F5: one-copy determinant obstruction, two-copy determinant correction

@@ -1,0 +1,3 @@
+Dimension and quiver cases: 248
+Square-zero tuples over F_2: 5825
+Common interval tests: 2376

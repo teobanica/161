@@ -1,0 +1,1154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\arraystretch}{1.15}
+\postdisplaypenalty=10000
+\predisplaypenalty=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=black,
+    urlcolor=urlgreen,
+    bookmarksnumbered=true,
+    pdflang=en,
+    pdftitle={Arithmetic easiness IV: approximation and integral orbits},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\title{Arithmetic easiness\\IV: approximation and integral orbits}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\linespread{1.011}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove descent and weak approximation for a fixed geometric orbit of matrices over a global field $F$ and determine which local points on a free conic can be approximated simultaneously. We compute the number of copies needed for integral conjugacy. For matrix models of $S_4^+$ the full class group obstruction already occurs with $2$ idempotents.
+\end{abstract}
+
+\begin{figure}[!b]
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 16G30 (11R52, 16H10, 16S35, 16T05).\\
+\textit{Key words.} Weak approximation, free conic, integral orbit, easy quantum group.
+\end{figure}
+
+\begingroup
+\color{linkred}
+\hypersetup{linkcolor=linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Can a rational idempotent be close to $\operatorname{diag}(1,0)$ over $\mathbb Q_2$ and close to $I_2$ over $\mathbb Q_3$? Each prescription alone has a rational solution. Together they are impossible. On idempotents, rank is locally constant, since a lower bound for the rank of $X$ and one for the rank of $I-X$ give opposite bounds on the same integer.
+
+What replaces rank for several matrices satisfying polynomial relations? We ask this question for points of free conics, continuing \cite{series3,OB}, and more generally for families in a central simple algebra $A$ of degree $n$ over a global field $F$. After extending scalars to an algebraic closure $\bar F$ and identifying $A_{\bar F}$ with $M_n(\bar F)$ we can speak of the simultaneous conjugacy class of a family. We call this its geometric type. For a place $v$ write $A_v=A\otimes_F F_v$.
+
+Suppose we prescribe a single geometric type. We allow any number of variables and any degrees in the relations.
+
+{\samepage
+\begin{introtheorem}[A fixed geometric type]\label{thm:A}
+Let $F$ be a global field and $A$ a central simple $F$-algebra of degree $n$. Fix any finite family $T$ in $M_n(\bar F)$. Suppose that for each place $v$ some embedding $\bar F\hookrightarrow\bar F_v$ over $F$ makes $T$ simultaneously conjugate to a family from $A_v$ after splitting $A_v$. Then $T$ is conjugate over $\bar F$ to a family from $A$. All global realizations form one $A^\times$-orbit, dense in the product of the local realization sets at every finite set of places.
+\end{introtheorem}
+\par}
+
+For a single matrix and $A=M_n(F)$, Theorem~\ref{thm:A} gives a local test for a similarity class over $\bar F$ to have a representative over $F$. A related local-global theorem of Guralnick \cite{Gur} compares $2$ matrices already defined over the ring of integers of a number field. Similarity of their reductions at infinitely many primes implies similarity over the number field.
+
+For semisimple local data we give a numerical test even when the geometric types can vary. Nilpotent matrices enter the picture for the free conic
+$$VU-qUV=c(1-q)I,\qquad U=X+sY,\qquad V=X+s'Y$$
+where $c\in F^\times$ and $s,s'$ are distinct elements of $F$ or conjugates over $F$ in a quadratic extension. Take $q\in F(s)$ of finite order $\ell>1$ and $u,v\in F(s)$. In the quadratic case require that conjugation invert $q$ and exchange $u,v$. For the central powers $U^\ell=uI$, $V^\ell=vI$ on the discriminant $uv=c^\ell$, the matrix $Z=UV-cI$ satisfies $Z^\ell=0$. On the eigenspaces of $U$ its successive powers have ranks
+$$p_{\lambda j}=\operatorname{rank}(Z^j|_{\ker(U-\lambda I)})\qquad(\lambda^\ell=u,\ 0\le j<\ell)$$
+We compute the ranks after splitting the target. They determine the orbit closures over the original field. We construct polynomial perturbations by choosing suitable nested spaces inside the eigenspaces. Simultaneous approximation then amounts to finding a global array of ranks dominating the prescribed local arrays with equality at $j=0$.
+
+Taking several copies of a pair can remove the obstruction. For instance, for every $g\ge2$ we give a conic with $q$ of order $2g+1$ and a point at a single completion for which exactly the positive sums of $g$ and $g+1$ copies can be approximated.
+
+For arbitrary truncated tensor algebras over a separable algebra, we replace the ranks by nested spaces over each completion. For each step there must be a global module giving the prescribed quotients at all places under consideration. When the radical has square zero we obtain exact intervals for all admissible numbers of copies, even in the presence of loops and parallel arrows. In a different direction, we compute the reduced norms of simultaneous stabilizers from the simple multiplicities of their commutants. On our conic these norms depend on the occupied chain lengths and vertex fields.
+
+For integral solutions even a single rational orbit raises a further question. How many direct copies do we need to realize prescribed local integral classes globally?
+
+{\samepage
+\begin{introtheorem}[The optimal number of integral copies]\label{thm:B}
+Let $\mathcal O$ be a Dedekind domain with fraction field $F$. For any finite family in $M_n(F)$ prescribe an integral conjugacy class in its rational local orbit at each nonzero prime, using the given family almost everywhere. The least positive number of direct copies needed, uniformly over these data, to obtain a rational conjugate integral over $\mathcal O$ in all the prescribed classes is
+$$\exp\big(\operatorname{Cl}(\mathcal O)/n\operatorname{Cl}(\mathcal O)\big)$$
+Here the local models are repeated the same number of times. For a finite class group of exponent $e$ the answer is $\gcd(e,n)$. Sharpness already holds for finite systems of quadratic equations.
+\end{introtheorem}
+\par}
+
+Over $\mathbb Z$ a single copy suffices for integral conjugacy classes, whereas $n$ copies are optimal for entrywise approximation. The distinction comes from the determinant of the local change of basis.
+
+How much of this obstruction survives for the familiar easy quantum groups? Consider for instance the magic matrix
+$$
+u=\begin{pmatrix}
+P&1-P&0&0\\
+1-P&P&0&0\\
+0&0&Q&1-Q\\
+0&0&1-Q&Q
+\end{pmatrix}
+$$
+where $P,Q\in M_n(F)$ are idempotents. This is a matrix model of $S_4^+$, and it comes from $S_4$ precisely when $PQ=QP$. In the commuting case one copy always suffices. With no commutation relation this very matrix can require the full number of copies in Theorem~\ref{thm:B}.
+
+By a matrix model of $G$ we mean a unital algebra map $F(G)\to M_n(F)$. We conjugate all the images of the fundamental coefficients by the same matrix. We use the orthogonal, hyperoctahedral and permutation groups and their liberations as in \cite{BS}. The defining relations are algebraic, without any positivity assumption.
+
+{\samepage
+\begin{introtheorem}[Integral models of easy quantum groups]\label{thm:C}
+Let $\mathcal O$ be a Dedekind domain with fraction field $F$ of characteristic different from $2$. For a model of size $n$ prescribe integral conjugacy classes in its local rational orbits, using the given model almost everywhere. Put $e_n=\exp(\operatorname{Cl}(\mathcal O)/n\operatorname{Cl}(\mathcal O))$. Let $c(G,n)$ be the least number of direct copies that always suffice to realize these classes by a global integral conjugate. For $N\ge2$ we have
+$$
+\begin{array}{|c|c|c|}\hline
+G& c(G,n)&c(G^+,n)\\ \hline
+S_N & 1 & 1\ (N\le3),\quad e_n\ (N\ge4)\\
+H_N & 1 & e_n\\
+O_N & e_n & e_n\\ \hline
+\end{array}
+$$
+At $N=1$ one copy suffices in all cases. Over $\mathbb Z$ the same formulas hold with $n$ in place of $e_n$ if we also require entrywise approximation at arbitrary finite sets of primes.
+\end{introtheorem}
+\par}
+
+The first changes under liberation occur at $S_4$ and $H_2$ when $e_n>1$. For $O_2$ even an ordinary plane rotation can give the full obstruction. Its entries commute, but they can have a nilpotent part.
+
+For orders in central simple algebras over rings of $S$-integers the reduced norm plays the role of the determinant. $2$ or more copies always meet the strong approximation hypothesis of our norm test. For a single copy a further obstruction can arise from double cosets.
+
+The paper is organized as follows. Sections 1-2 treat semisimple local data and descent of a geometric orbit. Sections 3-5 describe chains, path ranks and orbit closures on the discriminant of a free conic. Sections 6-7 give simultaneous approximation tests for one or more copies. Section 8 treats common flags for truncated tensor algebras. Section 9 treats integral conjugacy in a rational orbit. Section 10 computes the optimal numbers of copies for easy quantum groups. Section 11 deals with reduced norms and class sets. Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Semisimple local data}
+
+Let $F$ be a global field, that is, a number field or a finite extension of a rational function field in one variable over a finite field. Let $D$ be a central division algebra of degree $d$ over $F$. Put $A=M_k(D)$ and $n=kd$. For any $F$-algebra $R$ we write $R_v=R\otimes_F F_v$ at a place $v$. A point with values in $A$ is a unital $F$-algebra map $R\to A$. When $R$ is given by generators and relations, the images of the generators form a family in $A$ satisfying the relations.
+
+Given a finitely generated $R$, we ask when one can approximate specified local solutions by a single global solution. We give the topology on maps by evaluating on any finite generating set, using the usual topology of a finite-dimensional space over the completion. A change of generators is polynomial and preserves this topology. We use unital maps throughout.
+
+We start with semisimple local data. The multiplicities of simple factors must agree after accounting for the splitting of the centers.
+
+Suppose $R$ is finite dimensional and write
+$$R/\operatorname{rad}R=\prod_i B_i$$
+where $B_i$ is central simple of degree $b_i$ over a finite extension $K_i/F$. We write $\mathbb N_0=\{0,1,\ldots\}$. Put $m_i=[K_i:F]$ and
+$$C=R\otimes_F D^{\rm opp},\qquad C_i=B_i\otimes_{K_i}(D_{K_i})^{\rm opp},\qquad h_i=\operatorname{ind} C_i,\qquad h_{iw}=\operatorname{ind}(C_i\otimes_{K_i} K_{iw})$$
+for places $w$ of $K_i$. The algebra $C$ acts on $D^k$ once we give a point $R\to A$. Conversely a left $C$-module of $F$-dimension $nd$ has right $D$-rank $k$ and gives such a point upon choosing a basis.
+
+The ideal $(\operatorname{rad} R)\otimes_F D^{\rm opp}$ is nilpotent with quotient $\prod_i C_i$. At a completion each $K_i$ gives a product of the fields $K_{iw}$ for $w\mid v$, also for inseparable extensions \cite{series3}. Indeed the separable part gives the usual product. In positive characteristic a global function field $K$ has $[K:K^p]=p$, by comparing degrees over a rational subfield and its $p$th powers. A uniformizer $t\in K$ at the chosen place gives a basis $1,t,\ldots,t^{p-1}$ over $K^p$, still independent over the $p$th powers of the completion by valuation. Each nontrivial purely inseparable step of degree $p$ thus retains degree $p$. Consequently the localized quotient is again semisimple.
+
+A map $R_v\to A_v$ makes $M_v=(D^k)\otimes_F F_v$ a left $C_v$-module. The simple modules of $C_v$ are indexed by $(i,w)$ with $w\mid v$. Let $a_{iw}$ be their multiplicities in a composition series of $M_v$. This convention uses the original degree $d$ even at places where $D$ splits. Call the map semisimple if it kills $(\operatorname{rad}R)_v$, equivalently if $M_v$ is semisimple.
+
+{\samepage
+\begin{theorem}[Simultaneous approximation test]\label{thm:approx}
+Let $P$ be a finite nonempty set of places and prescribe a map $R_v\to A_v$ for every $v\in P$. If these maps are semisimple, they admit arbitrarily close simultaneous approximations by maps $R\to A$ if and only if there exist $t_i\in\mathbb N_0$ with
+$$h_i\mid t_i,\qquad \sum_i m_i b_i t_i=n,\qquad h_{iw}a_{iw}=t_i \quad (v\in P,\ w\mid v)$$
+When this holds, semisimple approximants suffice. For arbitrary local maps the same conditions are necessary. In particular the criterion describes the full closure for semisimple $R$.
+\end{theorem}
+\par}
+
+\begin{proof}
+In the matrix factor of the semisimple quotient of $C_v$ corresponding to $(i,w)$ choose a diagonal primitive idempotent and put zero in the other factors. Lift this idempotent to $e\in C_v$. Indeed if $x^2-x$ belongs to a nilpotent ideal $J$, replacing $x$ by $3x^2-2x^3$ leaves the residue unchanged and puts the defect in $J^2$, so iteration suffices. The dimension over $F_v$ of $eM_v$ is $a_{iw}$ times a fixed positive integer. This follows by exactness of $M\mapsto eM$ on modules and evaluation on simples. The rank of an idempotent is locally constant, since lower bounds on the ranks of both $e$ and $1-e$ are open conditions and their ranks add to the total dimension. Thus each $a_{iw}$ is locally constant in the map, in all characteristics.
+
+A global simple of type $i$ has dimension $b_i d h_i$ over $K_i$. After extension at $w$ it consists of $h_i/h_{iw}$ local simples by the same dimension computation. Hence global multiplicities $a_i$ give the $3$ displayed conditions with $t_i=h_i a_i$, even for an action with nonzero radical, by extending a composition series. Local constancy proves necessity.
+
+Conversely form a semisimple global module with multiplicities $t_i/h_i$. Its dimension is $nd$, so it gives a map $\phi:R\to A$. Its local modules have the prescribed multiplicities. Isomorphisms of the semisimple modules are right $D_v$-linear and hence give elements $g_v\in A_v^\times$ conjugating $\phi_v$ to the prescribed maps. Weak approximation in the coordinates of $A$ over $F$~\cite{Neukirch} supplies a single $g\in A$ as close as desired to all $g_v$. It is invertible for sufficiently close choices, as the determinant of left multiplication is then nonzero. Continuity of conjugation gives the claim. This last argument applies to any one global orbit.
+\end{proof}
+
+For a separable coordinate algebra all the local modules are semisimple. We can then ask for approximation of every choice of local maps at once.
+
+{\samepage
+\begin{corollary}[When every local family can be approximated]
+Suppose $R$ is finite-dimensional separable over $F$ and maps to $A_v$ over every completion. Global existence and weak approximation for arbitrary finite sets of local maps hold together exactly when the set
+$$\left\{(z_{ij})\in\mathbb N_0^{\,\sum_i m_i}: \sum_i b_i\sum_{j=1}^{m_i} z_{ij}=n\right\}$$
+has one element.
+\end{corollary}
+\par}
+
+\begin{proof}
+There are infinitely many places splitting all the $K_i,B_i$ and $D$, by applying Chebotarev \cite{Neukirch,Rosen} to a common finite Galois splitting field. Here splitting $K_i$ means a product of $m_i$ copies of the base field. At such a place the displayed vectors are exactly the possible multiplicities. If there are $2$, prescribe different ones at $2$ split places. A global vector is constant across $j$ for each $i$ and independent of the place, so Theorem~\ref{thm:approx} forbids approximation.
+
+A unique vector is constant across $j$ by permutation symmetry, with values $t_i$. At any place, extending a local action to an algebraic closure gives such a vector, with $h_{iw}a_{iw}$ at the embeddings over $w$. Thus $h_{iw}\mid t_i$ for all $w$, and $h_i\mid t_i$ by the local-global index formula over $K_i$. Apply Theorem~\ref{thm:approx}.
+\end{proof}
+
+For example, over $\mathbb Q$ consider $Y=X^2$ and $Y^2-60Y+16I=0$ as in \cite{series3}. The algebra is $\mathbb Q(\sqrt{13},\sqrt{17})$, generated by $\sqrt{13}+\sqrt{17}$. The regular action gives global size $4$. At a completely split place, concentrating all $4$ dimensions on a single root precludes approximation, since a global module would have equal multiplicities at the $4$ roots.
+
+\section{Descent of a geometric orbit}
+
+Let us instead fix one geometric orbit. There is then no need for a semisimplicity assumption.
+
+A geometric type of a family is its simultaneous conjugacy class over $\bar F$. To compare with a family in $A_v$ we choose an embedding $\bar F\hookrightarrow\bar F_v$ over $F$ and split $A_v$ there. The choice of splitting is immaterial by innerness of matrix algebra automorphisms. We even allow the embedding to be chosen separately at each place. The family can be any finite family of matrices, even when the algebra defined by the equations is infinite dimensional.
+
+Guralnick \cite{Gur} compares matrices over a domain $R$. Let $P$ range over prime ideals with zero intersection. Similarity over the fraction field of each $R/P$ implies similarity over the fraction field of $R$. As he observes, the intertwiner argument works for simultaneous similarity as well. Here we must also descend the family itself. Our argument is related to the repeated-summand method of Benson and Reichstein \cite{BR}, with local indices in place of a splitting assumption on division algebras.
+
+Over any infinite field $2$ families in a central simple algebra which are conjugate after a field extension are already conjugate. Indeed the space of intertwiners is cut out by linear equations. The determinant of left multiplication on the ambient algebra is a polynomial on the space of intertwiners nonzero at a candidate over the extension. It therefore has a nonzero value over the base field. The same argument with ordinary determinant works for $2$ finite-dimensional modules. This is the elementary infinite field case of Noether-Deuring, cf.\ \cite{BR}.
+
+{\samepage
+\begin{lemma}\label{lem:sepmodel}
+If a geometric type over a global field $F$ occurs in $A_v$ at one place, it has a representative in the split matrix algebra over a finite separable extension of $F$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Only positive characteristic needs proof. Within $\bar F_v$ write $k=F^{\rm sep}$ and $H=F_v^{\rm sep}$ with the chosen embedding. A uniformizer $t\in F$ at $v$ is not a $p$th power in $F_v$ and hence not in $H$, where $p$ is the characteristic. By the degree calculation in Section 1, every finite separable extension $K/F$ in $k$ has $[K:K^p]=p$ and therefore $K=K^p(t)$. Passing to the union gives $k=k^p(t)$. It follows that $k^{1/p^b}=k(t^{1/p^b})$ is linearly disjoint from $H$ over $k$ for every $b$, since the root still has degree $p^b$ over $H$. In particular $H/k$ is separable by the linear disjointness criterion~\cite{FJ}.
+
+Take $b$ large enough that our geometric family has entries in $k'=k^{1/p^b}$. Split $A$ over $k$ and use the local family to obtain a representative over $H$. There is an intertwining invertible matrix over $Hk'$ by the linear argument just given. Expand that matrix and its inverse in a $k$-basis of $k'$, which remains a basis over $H$. The intertwining and inverse equations become finitely many polynomial equations over $k$ in the coefficients and the entries of the local representative, with a solution over $H$.
+
+Such a solution specializes to $k$. Indeed its coordinates generate a finitely generated separable extension of $k$. Choose a separating transcendence basis and a primitive element for the remaining finite separable extension. Write the coordinates as polynomials in this element with rational function coefficients. Specialize the basis to values in the infinite field $k$ avoiding the denominators of the coordinates and monic minimal polynomial and the zeros and poles of its discriminant. The specialized polynomial has a root in the separably closed field $k$. The equations persist since their remainders modulo the monic polynomial vanish identically. This gives a representative over $k$, hence over a finite separable subextension.
+\end{proof}
+
+Descent can produce several copies of the family we started with. We need to recognize a repeated summand over the ground field.
+
+{\samepage
+\begin{proposition}[Recognizing a repeated summand]\label{prop:power}
+For a finite-dimensional module $W$ over any unital algebra over a global field and any integer $s\ge1$, $W$ is a sum of $s$ isomorphic modules if and only if this holds at every completion.
+\end{proposition}
+\par}
+
+\begin{proof}
+Let $E={End}(W)$ in the module category. It commutes with scalar extension since intertwining uses a finite basis of the image algebra. For $W=0$ the result is immediate. Otherwise write $E/\operatorname{rad}E=\prod_i M_{c_i}(D_i)$ with $D_i$ division. The condition over the base field is exactly $s\mid c_i$ for all $i$. Indeed $s$ equal summands give matrix units with diagonal sum $1$, which in each quotient factor cut its natural right $D_i$-space into $s$ equal parts. Conversely, when $s\mid c_i$, take such matrix units in the quotient. Lift their diagonal idempotents orthogonally by the polynomial correction used in Theorem~\ref{thm:approx}, working at each step in the remaining corner and taking the complement last. Between $2$ lifted summands the opposite matrix units lift in the corresponding corners. Both composites are identity modulo the nilpotent radical in their corners, hence invertible. These maps give isomorphisms of all summands.
+
+Let $K_i$ be the center of $D_i$, $d_i$ its degree and $d_{iw}$ its local index. As in Section 1, the completed semisimple quotient has matrix sizes $c_i d_i/d_{iw}$ for all $w\mid v$. Their greatest common divisor for fixed $i$ over all places is $c_i$, since $\operatorname{lcm}_w d_{iw}=d_i$. This proves the assertion.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:orbit}
+Let $F$ be a global field and $A$ a central simple $F$-algebra of degree $n$. Fix any finite family $T$ in $M_n(\bar F)$. Suppose that for each place $v$ some embedding $\bar F\hookrightarrow\bar F_v$ over $F$ makes $T$ simultaneously conjugate to a family from $A_v$ after splitting $A_v$. Then $T$ is conjugate over $\bar F$ to a family from $A$. All global realizations form one $A^\times$-orbit, dense in the product of the local realization sets at every finite set of places.
+\end{theorem}
+\par}
+
+\begin{proof}
+Use Lemma~\ref{lem:sepmodel} to take a representative $T$ over a finite Galois extension $K/F$ splitting $A$. Its geometric type has a finite orbit under ${Gal}(K/F)$. At an unramified place the local representative forces a Frobenius element to fix a member of this orbit. Indeed local Galois conjugation preserves the family in $A_v$ and acts on a splitting by an inner automorphism. Conjugacy after extending to $\bar F_v$ can be checked over $\bar F$ by the linear argument above. The embedding chosen at that place may replace Frobenius by a conjugate. Chebotarev therefore implies that every element has a fixed point on the orbit. The average number of fixed points in a transitive action is one. Since the identity fixes the whole orbit, it has size $1$.
+
+Write $A=M_k(D)$ and $s=[K:F]$. Regard $T$ in $A_K$ and let it act on $(D_K)^k$, retaining the commuting right action of $D$. Restrict scalars to $F$ to obtain a module $W$ over the free algebra on the variables indexing the family tensored with $D^{\rm opp}$. At each completion $v$, $W_v$ becomes, after extension to $\bar F_v$, a sum of $s$ copies of the module of the prescribed local family. Indeed $K$ splits into $s$ factors and the conjugate families all have the same geometric type. Conjugation in the split target intertwines the actions and respects the right action. The linear argument descends this module isomorphism to $F_v$. Proposition~\ref{prop:power} gives $W\simeq W_0^{\oplus s}$ over $F$. The right $D$-rank of $W_0$ is $k$, so it defines a family in $A$.
+
+To verify the type, over $\bar F$ the $s$-fold sum of $W_0$ is isomorphic to the $s$-fold sum of the module of $T$. Cancellation follows from Krull-Schmidt for finite-length modules \cite{BR}, applied to the finite-dimensional image algebra on their direct sum. An isomorphism is right linear over the split matrix algebra and therefore gives conjugacy in the split target. This proves existence. The intertwiner argument gives one rational orbit and one local orbit at every place. The last paragraph of the proof of Theorem~\ref{thm:approx} proves simultaneous approximation.
+\end{proof}
+
+In particular for arbitrary systems over $F$ mapping into $A$, a nonempty geometric solution set consisting of one conjugacy class has the Hasse principle and weak approximation whenever local points exist everywhere. In the presence of several classes it is essential to specify a common type. This imposes no semisimplicity condition.
+
+\section{Chains on a free conic}
+
+Consider a field $F$, and choose $s,s'$ distinct in $F$ or conjugate in a separable quadratic extension $L=F(s)$ of $F$. In the first case put $L=F$. Take $c\in F^\times$ and $q\in L^\times$ of order $\ell>1$. After the change of variables $U=X+sY$, $V=X+s'Y$ we impose the relations
+$$VU-qUV=c(1-q),\qquad U^\ell=u,\qquad V^\ell=v$$
+with $u,v\in L$. In the quadratic case require $\sigma(q)=q^{-1}$ and $v=\sigma(u)$ for the nontrivial automorphism $\sigma$ of $L/F$. Then $\sigma$ interchanges $U,V$, preserving the relations. The first equation defines a free conic over $F$, since dividing by $1-q$ makes its coefficients invariant. The powers $U^\ell,V^\ell$ are central by the commutation rule. Their prescribed values define a fiber with algebra $B=B_{u,v}$ over $F$. Explicitly for $P=U^\ell-u$ and $Q=V^\ell-v$ impose $P+Q=sP+s'Q=0$, which recovers both relations over $L$.
+
+Put $Z=UV-c$. From $UZ=q^{-1}ZU$ one obtains by induction
+$$U^jV^j=\prod_{k=0}^{j-1}(c+q^{-k}Z),\qquad uv=c^\ell-(-Z)^\ell$$
+where the second identity uses $j=\ell$. Off the discriminant, that is, for $uv\ne c^\ell$, the algebra $B$ is central simple of degree $\ell$ by \cite{series3}. A point in $A$ exists exactly when $\ell\operatorname{ind}(B\otimes_F A^{\rm opp})\mid n$. Over a global field the local tests imply this divisibility by the index formula. Arbitrary prescribed local pairs can then be approximated with their powers unchanged by Theorem~\ref{thm:approx}, since the multiplicity is unique.
+
+Suppose now that $uv=c^\ell$. Let $\Omega$ be the set of geometric scalar solutions, labeled by the roots $\lambda$ of $\lambda^\ell=u$ in the $U$-coordinate. Over an algebraic closure the algebra $B=B_{u,v}$ is equivalently given by
+$$U^\ell=u,\qquad Z^\ell=0,\qquad ZU=qUZ,\qquad V=U^{-1}(c+Z)$$
+Indeed the product formula above gives the prescribed power of $V$ from the other relations. The idempotents for the distinct eigenvalues of $U$ separate the vertices, and $Z$ sends the $\lambda$-space to the $q^{-1}\lambda$-space. This identifies the algebra with the path algebra of an oriented cycle on $\ell$ vertices with all paths of length $\ell$ set to zero. For the inverse map take $U$ to be the weighted sum of the vertex idempotents and $Z$ the sum of all arrows. We use paths acting on the left. The underlying cyclic quiver is familiar in representation theory \cite{Hubery}.
+
+The ideal of arrows descends to $F$ since in the quadratic case $\sigma Z=qZ$. It is nilpotent with separable quotient and hence equals the radical $J$ of $B$. The quotient is the algebra of functions on the vertices, so $B/J=\prod_O E_O$ with one residue field $E_O$ per Galois orbit $O$ on $\Omega$. Indeed a Galois-invariant function on an orbit is determined by one value fixed by the stabilizer. An element $g$ fixing $s$ sends the label $\lambda$ to $g(\lambda)$. If $g(s)=s'$ the new label is $c/g(\lambda)$ and $g(q)=q^{-1}$. In both cases the action commutes with the full cycle $\lambda\mapsto q^{-1}\lambda$. It therefore acts by rotations.
+
+A chain of length $r$ at $\lambda$ consists of vectors $x,Zx,\ldots,Z^{r-1}x$ with $Ux=\lambda x$, $Z^{r-1}x\ne0$ and $Z^r x=0$. Its top is the class of $x$ modulo the image of $Z$. Write $t_{\lambda r}$ for its multiplicity. For the radical $J$ and module $M$ the top has the intrinsic filtration
+$$T_r(M)=\frac{\{x\in M:J^r x=0\}+JM}{JM} \quad (0\le r\le\ell)$$
+Geometrically $JM=ZM$ and the annihilator here is $\ker Z^r$. Choose a homogeneous basis adapted to this filtration, lifting each new vector at step $r$ to its $U$-eigenspace in $\ker Z^r$. These lifts and their iterates span by nilpotence. They give a basis, since in the ordinary Jordan form $\dim T_r-\dim T_{r-1}$ counts the blocks of length $r$, so the total number of vectors equals $\dim M$. The multiplicities are precisely the vertex dimensions of $T_r/T_{r-1}$ and classify geometric modules. This description also makes the Galois action intrinsic, even though the coordinate $U$ may fail to descend.
+
+{\samepage
+\begin{theorem}[Arithmetic chain classification]\label{thm:chains}
+Let $F$ be an infinite field and $A=M_k(D)$ of degree $n=kd$. For each Galois orbit $O$ in $\Omega$ let $E_O$ be the residue field of that orbit and $h_O=\operatorname{ind}(A_{E_O})$. The $A^\times$-orbits of solutions on this fiber are in bijection with the arrays
+$$t_{\lambda r}=t_{Or}\in h_O\mathbb N_0\quad(\lambda\in O),\qquad \sum_O |O|\sum_{r=1}^{\ell} r t_{Or}=n$$
+The geometric representation is taken after splitting $A$ and using its natural module of dimension $n$. For a global field and a fixed Galois-invariant geometric array of dimension $n$, the existence criterion is local-global. Whenever it holds, weak approximation holds within this array.
+\end{theorem}
+\par}
+
+\begin{proof}
+Put $C=B\otimes_F D^{\rm opp}$ and $J=\operatorname{rad}C$. By the description of $B/\operatorname{rad}B$ and its separability,
+$$C/J=\prod_O (D_{E_O})^{\rm opp}$$
+and the radical commutes with extension of scalars. The construction of $T_r$ commutes with extension as well, since the annihilator is the common kernel of a finite set of linear maps. After splitting $D$, the algebra becomes $M_d(B_{\bar F})$. Passing to the first matrix corner identifies modules with $B_{\bar F}$-modules and takes the natural module of $F$-dimension $nd$ to the geometric module of dimension $n$. It preserves the filtration by the matrix unit description of modules. Each simple of $C/J$ on $O$ has $E_O$-dimension $d h_O$ and yields $h_O$ copies at each vertex in $O$ after splitting and taking the corner. Applying this observation to every $T_r/T_{r-1}$ proves necessity.
+
+For sufficiency lift a primitive diagonal idempotent of the factor on $O$ to $e_O\in C$ as in Theorem~\ref{thm:approx}. Use the modules
+$$P_{Or}=Ce_O/J^r e_O$$
+After splitting and taking the corner, $Ce_O$ is projective with top consisting of $h_O$ copies at each vertex of $O$. Such a projective is a sum of the corresponding vertex projectives. Indeed, lift a vertex basis of its top to vectors fixed by the associated vertex idempotents. The resulting map from the sum of vertex projectives is surjective by nilpotence of the radical, and splits by projectivity. The complementary summand has zero top and therefore vanishes. Each vertex projective has one basis path of each length from zero to $\ell-1$ starting there. Quotienting by the $r$th radical power leaves precisely a chain of length $r$. Taking $t_{Or}/h_O$ copies of $P_{Or}$ for each $O,r$ now gives a module of dimension $nd$ over $F$, hence a solution in $A$.
+
+$2$ such $C$-modules with the same geometric array are isomorphic after extension to $\bar F$. The space of module homomorphisms is a kernel of linear equations over $F$. In coordinates on this space the determinant is a nonzero polynomial, since it takes a nonzero value over $\bar F$. Infinitude gives a nonzero value over $F$. The resulting isomorphism is right $D$-linear, proving conjugacy.
+
+For global $F$, each orbit $O$ breaks at $v$ into orbits corresponding to the places $w\mid v$ of $E_O$. The local divisibilities for the fixed array use $\operatorname{ind}(A_{E_{Ow}})$ in place of $h_O$. Their least common multiple over all $w$ is $h_O$. Thus the local tests suffice, and all the requested local pairs lie in the local orbits of a single global pair. Approximate the conjugating elements as in Theorem~\ref{thm:approx}.
+\end{proof}
+
+For example, take $X^2-Y^2=I$, $U=X+Y$, $V=X-Y$ over $\mathbb Q$ with $q=-1$, $c=1$, $u=7$ and $v=1/7$. Take first $A=M_2(\mathbb Q)$. The $2$ vertices are conjugate. In dimension $2$ there is just one rational type, one chain of length $1$ at each vertex. A chain of length $2$ at just one vertex exists at a split place, but cannot be approximated there by a global pair, since all global pairs have $Z=0$. Now take the quaternion algebra ramified at $2$ and infinity, as in \cite{series3}. At infinity the vertex field $\mathbb Q(\sqrt7)$ splits and each real vertex requires even multiplicity. The invariant array therefore fails a local test. Local points still exist everywhere. At infinity one may take both dimensions at one vertex, at $2$ the quadratic vertex field splits the quaternion algebra, and at every other place the regular action of the scalar quotient suffices. This explains the failure of the Hasse principle with unspecified type.
+
+The program \texttt{hasse4.py} checks the split case $U^2=V^2=I$, $VU+UV=2I$ over $\mathbb F_3$. In dimensions one, $2$ and $3$ it finds respectively $2,5,8$ simultaneous conjugacy classes. The counts also follow directly from the chains. There are $2$ vertices. A semisimple module of dimension $n$ has $n+1$ possible distributions among them. For $n=2,3$ a nonsemisimple module has one chain of length $2$, with $2$ choices of top, and $n-2$ additional simple summands. This adds $2(n-1)$ classes in each of these dimensions. In this example the eigenvalues and the arrows are rational, so homogeneous Jordan bases can be chosen over the finite field itself.
+
+The local maps in Theorem~\ref{thm:approx} are assumed semisimple for sufficiency. On a singular conic fiber with $2$ rational vertices we can let the local maps have different radical ranks. We describe the criterion for every central simple target.
+
+Let $F$ be a global field of characteristic different from $2$, $q=-1$, $c\in F^\times$, $u=\lambda^2$ with $\lambda\in F^\times$, and $v=c^2/u$. Assume that both coordinates $U,V$ are defined over $F$. Put $A=M_k(D)$ with $D$ a division algebra of degree $d$ and let $n=kd$. At a finite nonempty set $P$ of places prescribe local solutions in $A_w$ of
+$$U^2=uI,\qquad V^2=vI,\qquad VU+UV=2cI$$
+Over a splitting field take the natural module of dimension $n$. Let $a_w,b_w$ be the dimensions of the eigenspaces of $U$ at $\lambda,-\lambda$, respectively. The operator $Z=UV-cI$ has square zero and interchanges the $2$ spaces in the sense that it sends each into the other. Write $r_{+,w}$ and $r_{-,w}$ for the ranks of its $2$ restrictions, indexed by the source.
+
+{\samepage
+\begin{proposition}\label{h:twovertices}
+For each sign let $R_\pm$ be the least multiple of $d$ greater than or equal to $\max_{w\in P}r_{\pm,w}$. Arbitrarily close simultaneous approximation by a global solution in $A$ is possible exactly when $a_w,b_w$ are independent of $w$, their common values $a,b$ are both divisible by $d$, and
+$$R_++R_-\le\min(a,b)$$
+for these rounded rank bounds.
+\end{proposition}
+\par}
+
+\begin{proof}
+The $2$ spectral projectors are $(I\pm U/\lambda)/2$. Their ranks are locally constant, while lower bounds on the ranks of $Z$ times either projector are open conditions. Global ranks after splitting are multiples of $d$, since a right $D$-linear matrix of rank $r$ becomes a matrix of rank $dr$ by row and column reduction. The image of each arrow is killed by the opposite arrow. These facts give all the necessary conditions.
+
+Conversely, construct a global module on a right $D$-space with vertex dimensions $a/d,b/d$ and $R_+/d,R_-/d$ chains of length $2$ starting at the indicated vertices. Use the remaining dimensions for chains of length $1$. Put $U=\pm\lambda$ at the $2$ vertices and $V=U^{-1}(cI+Z)$. The relations follow from $Z^2=0$ and $UZ=-ZU$.
+
+At $w$ use the division part of $A_w$, of degree $d_w$ dividing $d$. Choose bases at the vertices adapted to the image and kernel of the $2$ arrows. Each arrow is then a direct sum of rank-one maps on disjoint chains and zero on the remaining vectors. In geometric dimensions there are $a-r_{+,w}-r_{-,w}$ and $b-r_{+,w}-r_{-,w}$ unused dimensions. Hence we can add $(R_\pm-r_{\pm,w})/d_w$ new chains of each sign on these vectors, taking each new nonzero entry arbitrarily close to zero in $F_w$. This perturbs $V$ arbitrarily little with $U$ fixed. The perturbed local modules have precisely the chain counts of the global module. Weak approximation in this single orbit, by Theorem~\ref{thm:chains}, finishes the proof.
+\end{proof}
+
+The program \texttt{twovertices.py} tests the discrete part of this statement. It compares the $2$ rounded maxima with enumeration of admissible global ranks.
+
+For $A=M_2(F)$ take a single chain in one direction at one place and a single chain in the opposite direction at a second place. Both local modules have the same semisimplification and each is realized globally. Their simultaneous approximation fails since $R_++R_-=2$ and $a=b=1$.
+
+\section{Path ranks and flags}
+
+With $2$ vertices on the discriminant, Proposition~\ref{h:twovertices} uses only the ranks of the $2$ arrows once the dimensions are fixed. What happens with $3$ vertices? Take $u=v=c=1$ over a field containing a primitive cube root $q$, with $U,V$ defined over the field. At the eigenvalues $1,q^{-1},q^{-2}$ of $U$ take spaces of dimensions $1,2,1$ respectively. To give $Z$ it suffices to give $3$ successive maps, for instance
+$$
+F\xrightarrow{\left(\begin{smallmatrix}1\\0\end{smallmatrix}\right)}
+F^2\xrightarrow{(s\ \ 1)} F\xrightarrow{0} F
+$$
+where the last space is the first one again. We have $Z^3=0$, so $V=U^{-1}(I+Z)$ gives the second matrix of the conic. The ranks of the $3$ maps do not depend on $s$. But the product of the first $2$ is multiplication by $s$. When $s$ goes to zero, a chain of length $3$ and an isolated vector become $2$ chains of length $2$. We cannot make the reverse passage by taking limits, because the equation $Z^2=0$ is closed.
+
+Thus we should record the ranks of the products too. These ranks suffice, even if neither the eigenvalues nor the coordinates $U,V$ are rational. There are $2$ questions here. Can we perturb one pair into the orbit of another one over the ground field? Given pairs over several completions, which orbit should we use?
+
+Go back to $B=B_{u,v}$ with $uv=c^\ell$, over an infinite field $F$, and put $\tau\lambda=q^{-1}\lambda$ on $\Omega$. This permutation commutes with the Galois action by Section 3. Write $J$ for the radical of $B$. For a solution with values in $A=M_k(D)$ let $M$ denote the space $D^k$ with its left $B$-action. We require submodules to be right $D$-spaces as well. All dimensions at the vertices and all ranks are computed after splitting and taking the matrix corner as in Theorem~\ref{thm:chains}. In particular the sum of the vertex dimensions of $M$ is $n=kd$.
+
+Write $M_\lambda$ for the geometric $\lambda$-space of $U$ and put
+$$p_{\lambda j}(M)=\operatorname{rank}(Z^j|_{M_\lambda})\qquad (0\le j\le\ell)$$
+Thus $p_{\lambda 0}$ is the dimension at $\lambda$ and $p_{\lambda\ell}=0$. At the vertex $\tau^j\lambda$ we are measuring the dimension of $J^j M$. Indeed, geometrically $J^j M=Z^j M$ and only the vectors at $\lambda$ can contribute to this image at $\tau^j\lambda$. Equivalently, count the occurrences of $\tau^j\lambda$ in all the successive quotients of $J^j M$ by the radical filtration. This count uses only the action of $B/J$ on the quotients. In particular it works for any lifts of the vertex idempotents, since taking the range of an idempotent is exact. This explains why the ranks make sense over a nonsplit conic, with Galois acting on the first index.
+
+We can read the entire array of Theorem~\ref{thm:chains} from these numbers. In a chain, mark each vector at $\lambda$ from which at least $j$ more steps are possible. Each mark contributes one to $p_{\lambda j}$. If the marked vector has a predecessor, that predecessor contributes to $p_{\tau^{-1}\lambda,j+1}$. Removing these marks leaves just the initial vectors. Thus with $b_{\lambda\ell}=0$ we have
+$$b_{\lambda j}=p_{\lambda j}-p_{\tau^{-1}\lambda,j+1}\quad (j<\ell),\qquad t_{\lambda r}=b_{\lambda,r-1}-b_{\lambda r}$$
+where $b_{\lambda j}$ counts the chains beginning at $\lambda$ of length strictly greater than $j$. Conversely, for an array $t$ we have
+$$p_{\lambda j}(t)=\sum_{r=j+1}^{\ell}\ \sum_{i=0}^{r-j-1} t_{\tau^{-i}\lambda,r}$$
+by counting according to the position $i$ of the marked vector, starting at position $0$.
+
+For $2$ modules write $N\preceq M$ when their vertex dimensions agree and
+$$p_{\lambda j}(N)\le p_{\lambda j}(M)\qquad(\lambda\in\Omega,\ 1\le j<\ell)$$
+This is a partial order by the inversion above. Over $\mathbb C$ the orbit order for nilpotent cyclic quivers is given by these same ranks, see Henderson \cite{Hend}. We need a degeneration over $F$ itself, also for division algebra targets.
+
+We first look for a decreasing sequence of spaces inside $N$ having the dimensions of the successive images of the powers of $Z$ on $M$. The maps of $N$ should take each space into the next. In the example with $s=0$, if we want to recover the ranks for $s\ne0$, we should keep the whole last vertex at step $2$. At step $1$ we keep this vertex and the line spanned by the first coordinate vector of the middle space. These are precisely the spaces in which the images for $s\ne0$ lie.
+
+{\samepage
+\begin{lemma}[Choosing the spaces]\label{lem:cycleflag}
+If $N\preceq M$, there is a filtration by submodules over $F$
+$$N=N^0\supset N^1\supset\ldots\supset N^\ell=0,\qquad JN^j\subset N^{j+1} \quad (j<\ell)$$
+such that $N^j\preceq J^j M$ at every step.
+\end{lemma}
+\par}
+
+\begin{proof}
+At the vertex $\lambda$ we want to remove $m_\lambda=b_{\lambda 0}(M)$ initial vectors from $N$ to get the dimensions of $JM$. There are enough, since
+$$b_{\lambda 0}(N)=p_{\lambda 0}(N)-p_{\tau^{-1}\lambda,1}(N)\ge b_{\lambda 0}(M)$$
+The choice of the vectors matters. We remove them from the longest chains beginning at $\lambda$, in decreasing order of length, keeping all the remaining vectors of these chains.
+
+This operation can be made over $F$. By the proof of Theorem~\ref{thm:chains} we can write $N$ as a sum of the modules $P_{Or}$. Here the radical of $B\otimes_F D^{\rm opp}$ is $J\otimes_F D^{\rm opp}$. Replacing one summand $P_{Or}$ by $JP_{Or}$ removes $h_O$ initial vectors at each vertex of $O$. The number $m_\lambda$ is constant on $O$ and divisible by $h_O$, and the available numbers for each length have the same properties. Thus we can do the operation with whole summands, including at the last length used. The result $N'$ contains $JN$.
+
+How many marks do we lose at $\lambda$ for a given $j<\ell$? The surviving vectors have exactly as many steps left as before. Among the removed vectors as many as possible had at least $j$ steps left. Hence
+$$
+\begin{aligned}
+p_{\lambda j}(N')&=p_{\lambda j}(N)-\min\{m_\lambda,b_{\lambda j}(N)\}\\
+&=\max\{p_{\lambda j}(N)-m_\lambda,p_{\tau^{-1}\lambda,j+1}(N)\}
+\end{aligned}
+$$
+The second entry is at most $p_{\tau^{-1}\lambda,j+1}(M)$. The first entry satisfies the same bound, since $p_{\lambda j}(N)\le p_{\lambda j}(M)$ and $b_{\lambda j}(M)\le m_\lambda$. But
+$$p_{\tau^{-1}\lambda,j+1}(M)=p_{\lambda j}(JM)$$
+and for $j=0$ the first entry in the maximum gives equality. This proves $N'\preceq JM$. Repeat with $N',JM$ in place of $N,M$. The process ends with the zero space since $J^\ell=0$.
+\end{proof}
+
+\section{Orbit closures on the discriminant}
+
+To perturb the matrices it is tempting to interpolate linearly between their entries. In general the relation $Z^\ell=0$ is then lost. Maps lowering the filtration of Lemma~\ref{lem:cycleflag} satisfy this relation automatically, since a product of $\ell$ such maps is zero. We must also arrange that we interpolate only the maps between vertices, with the same vertex spaces at the $2$ ends. For this we give a presentation over $F$.
+
+{\samepage
+\begin{lemma}[Linear choices of arrows]\label{lem:cyclelift}
+There is a subalgebra $T\subset B$ mapping isomorphically to $B/J$ and a $T$-bimodule $W\subset J$ mapping isomorphically to $J/J^2$. Multiplication identifies $B$ with
+$$T\oplus W\oplus (W\otimes_T W)\oplus\ldots\oplus W^{\otimes_T(\ell-1)}$$
+where we use one summand for each length from $0$ to $\ell-1$. Products are given by concatenation, with products of length at least $\ell$ set to zero.
+\end{lemma}
+\par}
+
+\begin{proof}
+The quotient $B/J$ is a product of separable fields of total dimension $\ell$. Choose an element with distinct values at the $\ell$ geometric vertices. Each forbidden equality defines a proper linear subspace over $F$, and $F$ is infinite. By interpolation this element generates the quotient. Its minimal polynomial $g$ is separable.
+
+Lift the element to $x\in B$. Then $g(x)\in J$ and $g'(x)$ is invertible modulo $J$, hence invertible by the finite geometric series. If $g(x)\in J^a$, replace $x$ by
+$$x-g(x)g'(x)^{-1}$$
+The elements in this formula commute, so expansion puts the new error in $J^{2a}$. After finitely many steps $g(x)=0$. Thus $T=F[x]$ is the required lift, since its dimension is at most $\deg g$ and it maps onto the quotient.
+
+The algebra $T\otimes_F T^{\rm opp}$ is again a product of fields, by separability. We can therefore choose a complement $W$ to $J^2$ in $J$ stable under both actions of $T$. Multiplication gives surjections
+$$W^{\otimes_T j}\longrightarrow J^j/J^{j+1}\qquad (1\le j<\ell)$$
+since replacing any factor from $J$ by its representative in $W$ changes a product only by an element of $J^{j+1}$. After splitting, $J/J^2$ has one basis arrow from each vertex to the next one. In the tensor product only successive arrows can be joined. There is one such path of length $j$ per starting vertex, and the same paths form a basis on the right by the geometric presentation of $B$. Thus both sides have dimension $\ell$. The maps are isomorphisms, giving the asserted direct sum by going down the filtration. The product rule follows from $J^\ell=0$.
+\end{proof}
+
+Over a splitting field one can simply use the subalgebra generated by $U$ and the span of the restrictions of $Z$ to the vertices. The lemma allows us to work over $F$ throughout. For a fixed action of $T$ on a right $D$-space we have to give a linear map from $W$ to its right $D$-linear endomorphisms, respecting multiplication on both sides by $T$. The only remaining condition is that every product of $\ell$ of the resulting endomorphisms be zero.
+
+{\samepage
+\begin{theorem}[Orbit closures on the discriminant]\label{thm:cycleclosure}
+Let $M,N$ be solutions in $A$ over an infinite field $F$, with $uv=c^\ell$. Then $N$ belongs to the Zariski closure of the $A^\times$-orbit of $M$ exactly when $N\preceq M$. In this case there is a polynomial family of solutions over $F$, of degree at most $\ell-1$, giving $N$ at $0$ and a conjugate of $M$ at all but finitely many parameters in $F$. Over a completion of a global field the same criterion describes closure for the ordinary local topology.
+\end{theorem}
+\par}
+
+\begin{proof}
+The vertex projectors are polynomials in $U$ over a finite splitting field. We can therefore impose upper bounds on the ranks of their products with $Z^j$ by vanishing of minors. In coordinates over $F$ this gives polynomial equations, by taking coefficients in a basis of the splitting field. These conditions are closed in either topology. The bounds for $j=0$ force equality at all vertices since the sum of the dimensions is fixed. This proves necessity.
+
+Conversely, choose the filtration of Lemma~\ref{lem:cycleflag} and the subalgebra $T$ of Lemma~\ref{lem:cyclelift}. We can identify the filtered spaces
+$$(M,(J^j M)_j)\simeq (N,(N^j)_j)$$
+respecting the left action of $T$ and the right action of $D$. Indeed $T\otimes_F D^{\rm opp}$ is semisimple, so the filtrations split for these actions. Corresponding successive quotients have the same vertex dimensions by subtraction. These dimensions determine all their simple multiplicities, since a simple on $O$ contributes $h_O$ at every vertex of $O$ and zero elsewhere.
+
+On the common space write $\rho_0$ for the action giving $N$ and $\rho_1$ for the transported action giving $M$. Keep their common restriction to $T$ and put
+$$\rho_s(w)=(1-s)\rho_0(w)+s\rho_1(w)\qquad(w\in W)$$
+Both terms respect the $2$ actions of $T$ and are right $D$-linear. Both send $N^j$ into $N^{j+1}$. Hence every product of length $\ell$ vanishes, and Lemma~\ref{lem:cyclelift} gives a solution $M(s)$ in $A$ for every $s\in F$. Each element of $B$ acts by a polynomial of degree at most $\ell-1$ in $s$, in particular each of the $2$ original coordinates of the conic.
+
+Since $\rho_s(J^j)N\subset N^j$, counting dimensions at $\tau^j\lambda$ gives
+$$p_{\lambda j}(M(s))\le p_{\lambda j}(M)$$
+At $s=1$ all these inequalities are equalities. For each positive rank take one minor of that size nonzero at $1$. Their product has only finitely many zeros, and away from these zeros the inversion formula gives exactly the chain array of $M$. By Theorem~\ref{thm:chains} this gives conjugacy over $F$.
+
+A polynomial vanishing on the orbit now vanishes on the whole family by infinitude, hence at $N$. Over a completion take $s$ tending to zero outside the finite exceptional set. This gives the asserted local closure as well.
+\end{proof}
+
+The proof gives some control of the perturbation. For example, take norms in a matrix realization over a finite extension of a local field. For $|s|\le1$ the distance to the prescribed pair is at most $C|s|$, with $C$ obtained by summing the norms of the coefficients of positive degree. In the split presentation with $U$ fixed the interpolation of $Z$ makes $V=U^{-1}(c+Z)$ linear in $s$ too.
+
+We can also describe the size of the sets being approximated. Work for a moment over an algebraically closed field. For a chain of length $r$ beginning at $\lambda$ write $I_{\lambda r}$ for the corresponding module. Giving a map from $I_{\lambda r}$ to $M$ amounts to choosing the image of the first vector. It can be any vector of $M_\lambda$ killed by $Z^r$. Thus
+$$\dim\operatorname{Hom}_B(I_{\lambda r},M)=p_{\lambda 0}(M)-p_{\lambda r}(M)$$
+In particular all the dimensions of the spaces of maps from individual chains increase weakly under specialization at fixed vertex dimensions.
+
+{\samepage
+\begin{proposition}[Components of the fiber]
+Over an algebraically closed field, the irreducible components of the solution set in size $n$ are the orbit closures of the maximal arrays for $\preceq$. The component corresponding to a maximal array $t$ is rational of dimension
+$$n^2-\sum_{\lambda,r}t_{\lambda r}\big(p_{\lambda 0}(t)-p_{\lambda r}(t)\big)$$
+The same dimension formula and rationality hold for the orbit closure of any array of size $n$.
+\end{proposition}
+\par}
+
+\begin{proof}
+The orbit of $M$ is an image of $GL_n$ and hence irreducible. Its closure is irreducible as well. There are finitely many arrays, and the inclusion order on the closures is precisely $\preceq$ by Theorem~\ref{thm:cycleclosure}. This gives the components, since an irreducible closed subset of a finite union of closed sets is contained in one of them.
+
+For the dimension we give coordinates on an open part of the orbit. Put $E=\operatorname{End}_B(M)$ and $e=\dim E$, given by the preceding computation of the spaces of maps from the individual chains. Take a linear projection $\pi:M_n(F)\to E$ equal to the identity on $E$. For a variable pair $N$ in the closure solve the linear equations on $g\in M_n(F)$
+$$gU_M=U_Ng,\qquad gZ_M=Z_Ng,\qquad \pi(g)=I$$
+At $N=M$ the unique solution is $g=I$, so we can fix a nonsingular square subsystem of size $n^2$. Solve this subsystem wherever its determinant is nonzero.
+
+The solution is rational in $N$. It satisfies all the equations on this open set. Indeed on the orbit the space of intertwiners has dimension $e$, and the nonzero determinant forces $\pi$ to be injective on that space. Thus $\pi$ maps it onto $E$, so the equations are consistent. The identities extend from the dense orbit. Shrinking the open set around $M$ we can also require $g$ invertible. Conversely, for $g$ in the affine space $I+\ker\pi$ require invertibility and that the conjugate of $M$ belong to the same open set. These are open conditions holding at $I$. Conjugation and the linear solution just obtained are inverse maps on these open sets. This proves rationality and gives dimension $n^2-e$.
+\end{proof}
+
+The open coordinates also work over $F$ for any rational solution in $A$, even when the vertices and $A$ do not split. Indeed take $E$ to be the subspace of $A$ commuting with both matrices of the pair $M$, and take a projection $A\to E$ over $F$. Its image has dimension $e$ as above since the commutation equations are linear and can be extended to a splitting field. Use the original coordinates $X,Y$ of the conic in the linear system
+$$gX_M=X_Ng,\qquad gY_M=Y_Ng,\qquad \pi(g)=1_A$$
+These are equations over $F$ in the $n^2$ coordinates of $g\in A$. After splitting, intertwining $X,Y$ is equivalent to intertwining $U,Z$, since $V=U^{-1}(c+Z)$ and the change to $U,V$ is invertible. Thus the same argument gives inverse rational maps over $F$ between open parts of the orbit closure and $1_A+\ker\pi$. In particular these coordinates near $M$ require no choice of eigenvectors at the various completions.
+
+For the example with $3$ vertices at the beginning of this discussion, the endomorphism space has dimension $2$ for $s\ne0$. At zero its dimension is $3$, the extra map sending the initial vector of the second chain to the last vector of the first. Thus the dimension drops from $14$ to $13$. The formula also shows why the rank of $Z$ alone does not determine the orbit dimension, since that rank is $2$ in both cases.
+
+There is a finite way to check the construction in Lemma~\ref{lem:cycleflag}. On each chain of $N$ assign strictly increasing integers from $0$ to $\ell-1$ to its successive vectors. Take $N^j$ to be spanned by the vectors with assigned integer at least $j$. For $M$ use the actual positions in its chains. The required dimensions are obtained if at every vertex the $2$ lists of integers agree up to order. The proof of the lemma makes just such an assignment, by recording when a vector is removed. Conversely, the dimensions alone and $JN^j\subset N^{j+1}$ imply $N\preceq M$, since $J^jN\subset N^j$. The program \texttt{cycleflags.py} compares this search with the path inequalities.
+
+\section{Simultaneous approximation}
+
+Let us now return to a global field $F$, with $A=M_k(D)$ as before. Let $P$ be a finite nonempty set of places and $N_w$ a prescribed point in $A_w$ of the same fiber for each $w\in P$. To compare their ranks choose embeddings of $\bar F$ into the corresponding algebraic closures. Write
+$$a_{\lambda w}=p_{\lambda 0}(N_w),\qquad R_{\lambda j}=\max_{w\in P}p_{\lambda j}(N_w)\qquad(1\le j<\ell)$$
+In general a different choice permutes some of these entries. We compare them with arrays invariant under the global Galois action.
+
+{\samepage
+\begin{theorem}[Simultaneous approximation on the discriminant]\label{thm:cycleapprox}
+Assume $uv=c^\ell$. The points $N_w$ can be approximated simultaneously to arbitrary precision by a point in $A$ if and only if the $a_{\lambda w}$ are independent of $w$, say equal to $a_\lambda$, and there are integers $t_{\lambda r}$ satisfying
+$$
+\begin{aligned}
+&t_{\lambda r}=t_{Or}\in h_O\mathbb N_0 &&(\lambda\in O,\ 1\le r\le\ell)\\
+&p_{\lambda 0}(t)=a_\lambda,\qquad p_{\lambda j}(t)\ge R_{\lambda j} &&(\lambda\in\Omega,\ 1\le j<\ell)
+\end{aligned}
+$$
+Here $O$ and $h_O$ are taken over $F$. If the conditions hold, one can approximate using a single global orbit.
+\end{theorem}
+\par}
+
+\begin{proof}
+In a sufficiently small neighborhood of each $N_w$ all its positive ranks remain at least as large, by keeping one nonzero minor for each of them. The vertex dimensions must remain equal since they sum to $n$. An approximating global point therefore gives the required array by Theorem~\ref{thm:chains}.
+
+Conversely, the equations at $j=0$ imply $\sum_{\lambda,r}r t_{\lambda r}=n$. Theorem~\ref{thm:chains} gives a global solution $M$ with this array. After extension to $F_w$ it has the same geometric ranks. For each $w$, Theorem~\ref{thm:cycleclosure} gives an element of the local orbit of $M$ in the prescribed open neighborhood of $N_w$. Now approximate these local conjugates simultaneously by a global conjugate, using Theorem~\ref{thm:chains}. Invariance of $t$ and commutation of Galois with $\tau$ show that changing the embeddings has no effect on the criterion.
+\end{proof}
+
+This is a finite integer test, since every unknown is at most $n$. It can be shortened by taking the maximum over each orbit $O$ as well as over $w$, and rounding each such maximum up to a multiple of $h_O$. Indeed $\tau^i$ identifies the Galois sets $O$ and $\tau^i O$, hence their residue fields are isomorphic over $F$ and their indices agree. All terms in $p_{\lambda j}(t)$ for $\lambda\in O$ are therefore divisible by $h_O$. For $2$ rational vertices, $p_{\lambda 1}(t)=t_{\lambda 2}$ and the $2$ numbers of remaining simple summands must be positive or zero. This recovers Proposition~\ref{h:twovertices}.
+
+For longer cycles the inequalities can conflict even when every individual arrow can have its requested rank. Take $\ell=3$ with rational vertices, split target and common dimensions $2,2,1$ in cyclic order. At one place take a chain through the $3$ vertices in the given order, completing the spaces by isolated vectors. At another take just the last arrow of rank $1$, with the first $2$ arrows zero. All these points are rational. If we could approximate, the product of the first $2$ arrows would map onto the last vertex and the last arrow would be injective there. Their composition would be nonzero, contradicting $Z^3=0$. Yet the separate arrow bounds are achieved simultaneously. Take the first arrow to send $(x,y)$ to $(x,0)$, the second to send $(x,y)$ to $y$, and the last to send $z$ to $(0,z)$. All products of length $3$ vanish.
+
+Can we remove such an obstruction by taking several copies? For $m\ge1$ put the $m$ copies of each $N_w$ on the diagonal in $M_m(A_w)$ and allow arbitrary approximating pairs in $M_m(A)$. Call $m$ admissible if simultaneous approximation is possible. The admissible integers with zero adjoined form an additive monoid, by taking direct sums. In the last example no $m$ works. The last vertex now has dimension $m$, and the product onto it and the injection out of it are still forced.
+
+When does one number work for all local families with given vertex dimensions? Fix integers $a_\lambda\ge0$ summing to $n$. We allow all finite sets of places at which there are local pairs with these dimensions. In particular we may use places splitting the conic coordinates, the vertices and the target algebra. There are infinitely many such places by Chebotarev \cite{Neukirch,Rosen}, and any distribution of dimensions is realized there by taking $Z=0$.
+
+{\samepage
+\begin{theorem}[Uniform approximation at fixed dimensions]\label{thm:cycleuniform}
+A positive integer $m$ works for all the local families with dimensions $a_\lambda$ exactly when the following conditions hold.
+\begin{enumerate}
+\item The dimensions are constant on each Galois orbit $O$, with value $a_O$.
+\item At least one vertex has dimension zero.
+\item We have $h_O\mid ma_O$ for every $O$.
+\end{enumerate}
+Under these conditions a single global orbit in $M_m(A)$ suffices for all the approximations.
+\end{theorem}
+\par}
+
+\begin{proof}
+At a split place take the semisimple pair just described. Theorem~\ref{thm:cycleapprox} requires the dimensions $ma_\lambda$ to be constant on the orbits and divisible by the corresponding indices. These are the first and third conditions.
+
+Suppose now that $a=\min_\lambda a_\lambda>0$. Choose $2$ distinct vertices and $2$ distinct split places. At the first place take $a$ chains of length $\ell$ beginning at the first vertex, and at the second place take $a$ such chains beginning at the second vertex. In both cases each vertex has used exactly $a$ dimensions. Fill out the required dimensions by isolated vectors. An approximating global pair for $m$ copies must have at least $ma$ chains of length $\ell$ at each of the $2$ starting vertices, by the ranks of order $\ell-1$. Each of these chains passes through every vertex. Thus a vertex of minimum dimension would need at least $2ma$ dimensions instead of $ma$. This proves the second condition.
+
+Conversely, for each positive integer $i$ consider the part of the cycle given by
+$$S_i=\{\lambda\in\Omega: ma_\lambda\ge i\}$$
+There is a missing vertex, so every nonempty $S_i$ is a disjoint union of maximal strings of consecutive vertices, each of length less than $\ell$. On each such string put one chain, starting just after the preceding gap. Use all these chains for all $i$. They give the dimensions $ma_\lambda$.
+
+Translation by $\tau$ commutes with Galois, so the resulting array is invariant. To check the divisibilities, observe that all the $h_O$ are equal, since powers of $\tau$ identify any $2$ orbits. Write $h$ for their common value. The numbers $ma_\lambda$ are multiples of $h$, so $S_i$ is unchanged throughout each group of $h$ successive indices $jh+1,\ldots,jh+h$. All chain counts are therefore multiples of $h$.
+
+For a fixed path of length $j<\ell$, the levels contributing to the rank are exactly those containing its entire string of $j+1$ vertices. Hence
+$$p_{\lambda j}(t)=m\min_{0\le i\le j}a_{\tau^i\lambda}$$
+This is the largest possible rank, since any product factors through all the intervening spaces. In particular every required rank is dominated, independently of the local points. Apply Theorem~\ref{thm:cycleapprox}.
+\end{proof}
+
+For instance, take $5$ rational vertices with dimensions $3,1,2,2,0$ in cyclic order and a split target. At level $1$ the first $4$ vertices form one chain. At level $2$ we have an isolated vector at the first vertex and a chain from the third to the fourth. At level $3$ there is just one isolated vector. The ranks of the successive powers of $Z$ are $4,2,1,0$. The prescription gives a rational orbit whose local closures contain all pairs with these dimensions.
+
+Thus, whenever the first $2$ conditions of Theorem~\ref{thm:cycleuniform} hold, the least uniform number of copies is
+$$\operatorname{lcm}_O\frac{h_O}{\gcd(h_O,a_O)}$$
+with a factor of $1$ when $a_O=0$. If all the vertices occur, one must use information from the local points beyond their dimensions.
+
+\section{Conjugate vertices and repetitions}
+
+There is a particularly simple answer when the Galois action on the vertices is transitive. All vertex dimensions must then have the same value $a$ at all places under consideration. Indeed this follows by applying Theorem~\ref{thm:cycleapprox} to any admissible $m$ and dividing by $m$. Put
+$$h=h_\Omega,\qquad R_j=\max_{\lambda\in\Omega}R_{\lambda j},\qquad \Delta_j=(\ell-j)a-\ell R_j\qquad(1\le j<\ell)$$
+These are computed for the original local pairs, before taking copies.
+
+{\samepage
+\begin{theorem}[Conjugate vertices]\label{thm:cycletrans}
+Suppose $\Omega$ is a single orbit and all local vertex dimensions are $a$. For $m$ to be admissible we must have $h\mid ma$. Write $ma=h(s\ell+b)$ with $0\le b<\ell$. The remaining conditions are
+$$mR_j\le h\big(s(\ell-j)+\max\{b-j,0\}\big)\qquad(1\le j<\ell)$$
+If some $\Delta_j<0$, no $m$ works. If $\min_j\Delta_j=0$, the admissible $m$ are exactly those with $h\ell\mid ma$. If all $\Delta_j>0$, every sufficiently large $m$ with $h\mid ma$ works.
+\end{theorem}
+\par}
+
+\begin{proof}
+For each length $r$ the number of chains starting at any given vertex must be the same, say $h x_r$. A chain of length $r$ at every vertex contributes $r$ to the dimension at each vertex and $\max\{r-j,0\}$ to each rank of order $j$. Thus the dimension equation is
+$$\sum_{r=1}^\ell r x_r=ma/h$$
+and we need to maximize the sums $\sum_r\max\{r-j,0\}x_r$ simultaneously.
+
+View the left side of the equation as a partition with parts at most $\ell$. Given $2$ parts $y\le z<\ell$, replace them by $y-1,z+1$, deleting a zero part. The sum for each $j$ increases or stays fixed. Indeed the loss of one requires $y>j$, in which case $z\ge y$ gives a gain of one as well. The sum of squares increases strictly, so we arrive after finitely many steps at $s$ parts equal to $\ell$ and one part $b$ if $b>0$. This gives the asserted maximum for every $j$ and proves the test by Theorem~\ref{thm:cycleapprox}. The index remains $h$ on passage to $M_m(A)$.
+
+Multiplying the inequalities by $\ell$ and using $ma=h(s\ell+b)$ gives
+$$m\Delta_j\ge h\min\{b(\ell-j),j(\ell-b)\}$$
+Indeed the first expression in the minimum applies for $b\le j$ and the second for $b\ge j$. The right side vanishes precisely at $b=0$. Otherwise it is positive and at most $h j(\ell-j)$. This proves all $3$ assertions, with the explicit sufficient bound $m\min_j\Delta_j\ge h\ell^2/4$ in the last case.
+\end{proof}
+
+The program \texttt{cycleflags.py} checks the simultaneous maximum over partitions for small values of $ma/h$.
+
+Even in a split target, changing the order of $q$ by one can change the admissible monoid from a divisibility condition to one with gaps. We give examples using only one place. Take $g\ge2$ and let $\ell=2g$ or $2g+1$. Choose a primitive $\ell$th root $q$ and work over $F=\mathbb Q(q)$. The free conic
+$$X^2-Y^2+\frac{1+q}{1-q}[X,Y]=I$$
+has $U=X+Y$, $V=X-Y$ and $c=1$ by direct substitution. Take $u$ of valuation $1$ at a finite place and $v=1/u$. Then $T^\ell-u$ is irreducible by Eisenstein, and its roots are conjugate. At a place split completely in its splitting field, available by Chebotarev \cite{Neukirch,Rosen}, take a chain of length $g+1$ beginning at any vertex and complete by isolated vectors to dimension $2$ at every vertex. Thus the original target is $M_{2\ell}(F)$.
+
+{\samepage
+\begin{corollary}[Gaps for a single local pair]
+For the indicated pair the admissible monoid, including zero, is
+$$
+\begin{cases}
+g\mathbb N_0 & \text{for }\ell=2g\\
+g\mathbb N_0+(g+1)\mathbb N_0 & \text{for }\ell=2g+1
+\end{cases}
+$$
+In the second case the largest excluded integer is $g^2-g-1$.
+\end{corollary}
+\par}
+
+\begin{proof}
+We have $a=2$, $h=1$, and $R_j=1$ for $j\le g$, zero for $j>g$. For $\ell=2g$, $\Delta_g=0$ and all the other differences are positive. Thus $2g\mid 2m$ is necessary and sufficient.
+
+For $\ell=2g+1$ it suffices to check $j=g$, since the maximum ranks in Theorem~\ref{thm:cycletrans} decrease with $j$. With $2m=s(2g+1)+b$ the condition is
+$$m\le s(g+1)+\max\{b-g,0\}$$
+Both $g$ and $g+1$ satisfy it, using $(s,b)=(0,2g)$ and $(1,1)$ respectively. Thus their additive monoid is admissible. Conversely, for $b\le g$ the condition places $m$ between $sg$ and $s(g+1)$. For $b>g$, substituting $b=2m-s(2g+1)$ gives $m\ge(s+1)g$, while $2m<(s+1)(2g+1)$ gives $m\le(s+1)(g+1)$. Every integer between $kg$ and $k(g+1)$ is a sum of $k$ terms equal to $g$ or $g+1$. This proves equality. The intervals for successive $k$ meet or are consecutive starting at $k=g-1$, with $g(g-1)-1$ missed just before that.
+\end{proof}
+
+Thus at odd order the obstruction disappears for all sufficiently large $m$ but can exclude arbitrarily many smaller values as $g$ varies. For instance, take $g=3$. At order $6$ one can approximate with $3,6,9,\ldots$ copies. At order $7$ one can do so with $3$ and $4$ copies and with every number from $6$ on, but $5$ copies fail. The obstruction comes entirely from moving the initial vector of a chain around the cycle under Galois.
+
+The index of the target can give a different divisibility condition even if all vertices are rational. Use the same equation over $\mathbb Q(q)$, now with $u=v=1$. Take $A=M_\ell(D)$ with $D$ of degree $d\ge2$, for example with local invariants $1/d,-1/d$ at $2$ finite places and zero elsewhere by the Brauer invariant theorem \cite{GS}. At a split place take $d$ chains of length $\ell$, one beginning at a first vertex and $d-1$ at a second vertex. For $m$ copies the ranks of order $\ell-1$ at these vertices have to be at least $m$ and $m(d-1)$ respectively. Each counts full chains starting at that vertex. These chains already exhaust the dimension $m\ell d$. Thus the multiplicities are forced and $d\mid m$ is necessary. It is sufficient by Theorem~\ref{thm:chains}, since then the entire array is globally realizable.
+
+There remains the case of several Galois orbits. We give a finite procedure which finds the whole monoid, without assuming there is a single array maximizing the ranks. We can suppose that the vertex dimensions agree across the places. Form the bounded set $\mathcal P$ given by the equations and inequalities of Theorem~\ref{thm:cycleapprox}, allowing real $t_{\lambda r}\ge0$, keeping the equalities within the Galois orbits and dropping the divisibility conditions. It is bounded because $\sum_{\lambda,r} r t_{\lambda r}=n$. Let $\Lambda$ be the set of integral arrays with entries at $\lambda\in O$ divisible by $h_O$, allowing signs. Then the test for $m$ is exactly
+$$m\mathcal P\cap\Lambda\ne\emptyset$$
+by scaling the prescribed ranks and dimensions. In particular failure even over the reals excludes every number of copies.
+
+{\samepage
+\begin{proposition}[A finite test for all copies]
+If $\mathcal P$ is nonempty, let $c_v$ be the least positive integer with $c_v v\in\Lambda$ for each vertex $v$ of $\mathcal P$, and set $C=\max_v c_v$. Some number of copies then works. The admissible monoid is generated by its members at most
+$$(\ell^2+1)C$$
+and $C\le d(\ell^2)!$ independently of the local points and of $k$ in $A=M_k(D)$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Keep all $L=\ell^2$ coordinates, expressing each orbit equality as a difference. All coefficients in the constraints are $0,1,-1$. Indeed the formula for $p_{\lambda j}$ uses a variable at most once since the length is at most $\ell$. At a vertex $L$ independent constraints hold with equality. Otherwise a direction killed by all the active constraints would give a short segment about the point in $\mathcal P$. Cramer's rule gives a common denominator bounded by $L!$, by expanding the determinant. Multiplication also by $d$ takes care of every $h_O$. Thus the integers $c_v$ exist and satisfy the bound. Each is admissible.
+
+For completeness any point of $\mathcal P$ is a convex combination of at most $L+1$ vertices. If the active constraints have rank less than $L$, extend the segment just described to its $2$ endpoints using boundedness. At each endpoint the rank increases, so iteration gives a convex combination of vertices. For more than $L+1$ terms the vectors $(v,1)$ are linearly dependent. Add a multiple of such a dependence to the coefficients until one coefficient vanishes, keeping the others at least zero. Repeat to obtain the bound.
+
+Suppose $t\in m\mathcal P\cap\Lambda$. Applying this decomposition to $t/m$ gives
+$$(t,m)=\sum_{i=1}^b \alpha_i(c_{v_i}v_i,c_{v_i}),\qquad b\le L+1,\quad \alpha_i\ge0$$
+Subtract the integer parts $[\alpha_i]$ times the indicated vectors. The remainder $(t',m')$ still has $t'\in\Lambda$ and integral $m'$ with $0\le m'<(L+1)C$. If $m'>0$, dividing by $m'$ gives a convex combination in $\mathcal P$, so $m'$ is admissible. Thus $m$ is a sum of the claimed generators.
+\end{proof}
+
+To implement the procedure, intersect sets of $L$ independent boundary equations and keep the feasible points. An empty list means no positive number of copies works. Otherwise compute the $c_v$ and use the finite integer test up to the stated bound.
+
+One can also list the admissible integers in arithmetic progressions. Let $a$ be the smallest positive generator. Start with residue $0$ at cost zero, and from each residue allow a step adding any generator $b$ modulo $a$ at cost $b$. Every path from zero gives a sum of generators of the indicated cost, and every such sum gives a path. A path of least cost to a reachable residue visits no residue twice, since deleting the intervening steps would reduce the cost. Thus it suffices to search paths of at most $a-1$ steps. If the least cost is $c$, the admissible numbers in that residue, including zero when appropriate, are exactly $c+a\mathbb N_0$. This gives the gaps without testing larger and larger numbers of copies.
+
+For conjugate vertices the division with remainder of Theorem~\ref{thm:cycletrans} avoids this enumeration altogether.
+
+\section{Common flags for truncated algebras}
+
+The filtration method also answers the approximation question when several arrows enter or leave a vertex. Over an algebraically closed field Goodearl and Huisgen-Zimmermann \cite{GHZ} describe closures of strata of truncated path algebras using filtrations. We ask for filtrations over the local fields whose successive layers are obtained from global modules. The indices of the simple factors impose divisibility conditions on the multiplicities in each layer. No finiteness of the set of orbits is required.
+
+Let $F$ be global. Let $T$ be a finite-dimensional separable $F$-algebra, $W$ any finite-dimensional $T$-bimodule and $L\ge2$. Consider the truncated tensor algebra
+$$R=T\oplus W\oplus\ldots\oplus W^{\otimes_T(L-1)},\qquad J=\bigoplus_{j=1}^{L-1}W^{\otimes_T j}$$
+with concatenation and products of length at least $L$ zero. In particular this includes separable forms of truncated path algebras of arbitrary finite quivers. Indeed if the algebra becomes such a path algebra over a finite separable extension, the positive-length ideal descends after passing to a Galois splitting field, since it is the radical. The quotient is finite \'etale. The construction of $T,W$ in Lemma~\ref{lem:cyclelift} applies verbatim, counting all paths of length $j$ for the comparison with $J^j/J^{j+1}$.
+
+Keep $A=M_k(D)$ and $P$ as in Theorem~\ref{thm:approx}. At $v\in P$ a prescribed map $R_v\to A_v$ gives the bimodule $M_v$ on the right $D_v$-space obtained by extension of $D^k$. By a flag we mean
+$$M_v=N_v^0\supseteq N_v^1\supseteq\ldots\supseteq N_v^L=0,\qquad J_v N_v^j\subset N_v^{j+1}$$
+with each term stable under $T_v$ and right $D_v$. Here $D_v=D\otimes_F F_v$, possibly a matrix algebra. Call the flags compatible if for every $j$ the quotients $N_v^j/N_v^{j+1}$ are localizations of one $T\otimes_F D^{\rm opp}$-module, allowed to depend on $j$. This is exactly the multiplicity test of Theorem~\ref{thm:approx} on each layer, allowing zero layers and using their own dimensions.
+
+{\samepage
+\begin{theorem}[Common flags]\label{thm:flags}
+Simultaneous approximation by maps $R\to A$ holds if and only if the local modules admit compatible flags. When such flags exist the approximants can be taken in one family parametrized by a nonempty open subset of an affine space over $F$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Take a sequence giving the approximations and use the radical power flags of the global modules. There are only finitely many possible lists of multiplicities over $T\otimes_F D^{\rm opp}$ in these dimensions. Pass to a subsequence with one such list. At every place of $P$ the flag varieties in the underlying vector space are compact in the local topology, by their projective embeddings. Thus after a further subsequence the flags converge simultaneously. Stability and the lowering conditions are closed incidence conditions on the maps and the subspaces. The multiplicities of the layers persist, by local constancy of ranks of the primitive idempotents on the terms of the flag and subtraction. For this argument one can use local Grassmannian charts to identify each varying subspace with a fixed vector space. This proves compatibility.
+
+Conversely let $V$ be the direct sum of the prescribed global layers with the descending flag by successive tails. Its right $D$-rank is $k$ by dimension. Over every $F_v$ in question choose an isomorphism $g_v:V_v\to M_v$ of filtered bimodules for $T_v,D_v$, possible by semisimplicity. Pull the actions of $W_v$ back to $V_v$. They now lie in the scalar extension of the $F$-vector space
+$$\{u\in\operatorname{Hom}_{T\text{-}T}(W,\operatorname{End}_D V):u(W)V^j\subset V^{j+1}\text{ for all }j<L\}$$
+since all constraints are linear. Every element defines an action of $R$ because all products of length $L$ vanish. Approximate the pulled-back actions in this vector space, and simultaneously approximate $g_v$ in the open set of invertible right $D$-linear maps $V\to D^k$, by weak approximation. Transport of the resulting action is continuous on this open set. This proves both assertions.
+\end{proof}
+
+For $L=2$ write $I_v=J_v M_v$ and $K_v=\{x\in M_v:J_v x=0\}$. Here $I_v\subset K_v$. The only intermediate flag term can be any bimodule between them. Consider first the case $T$ finite \'etale with vertices $i$ over a separable closure. Use geometric dimensions as in Theorem~\ref{thm:chains}, after taking the matrix corner. For a Galois orbit $O$ with residue field $E_O$ put $h_O=\operatorname{ind}(A_{E_O})$ and let
+$$l_O=\max_{v\in P,\ i\in O}\dim (I_v)_i,\qquad u_O=\min_{v\in P,\ i\in O}\dim (K_v)_i$$
+where the subscript denotes the component at a vertex.
+
+{\samepage
+\begin{corollary}[All multiplicities for square-zero radicals]\label{cor:intervals}
+A positive number $m$ of copies is admissible exactly when the vertex dimensions are constant across all prescribed places and vertices of each $O$, with value $a_O$, and for every $O$
+$$h_O\mid ma_O,\qquad h_O\left\lceil\frac{ml_O}{h_O}\right\rceil\le m u_O$$
+If the vertex dimensions disagree within some orbit or $l_O>u_O$ for some $O$, no number works. Suppose the dimensions have the common values $a_O$ and $l_O\le u_O$ for every $O$. Then for all sufficiently large $m$ the conditions reduce to $h_O\mid ma_O$ at every orbit and $h_O\mid ml_O$ at the orbits with $l_O=u_O$.
+\end{corollary}
+\par}
+
+\begin{proof}
+The geometric dimensions of a global layer are the multiples of $h_O$ constant on each orbit, by the simple module calculation in Theorem~\ref{thm:chains}. For each local orbit the local index divides $h_O$. Thus any such dimension between the indicated bounds is attained by taking a direct summand of the quotient $K_v^{\oplus m}/I_v^{\oplus m}$ and its inverse image. The quotient by the chosen intermediate term then has the complementary dimensions, so both layers are compatible. Necessity follows by reading these dimensions from a compatible flag. For $l_O<u_O$ the interval contains a multiple of $h_O$ as soon as $m(u_O-l_O)\ge h_O-1$.
+\end{proof}
+
+In fact the same conclusion holds for an arbitrary separable $T=\prod_i B_i$ as in Theorem~\ref{thm:approx}. There one uses $h_i=\operatorname{ind}(B_i\otimes_{K_i}(D_{K_i})^{\rm opp})$ and measures the sizes of the terms at each $w\mid v$ by $h_{iw}$ times the simple multiplicity. Take maxima and minima over $v,w$ for each $i$. The proof by taking direct summands is unchanged. In particular every finite-dimensional algebra with separable quotient and radical of square zero is covered, by the Wedderburn-Malcev splitting theorem.
+
+For a fixed dimension vector in the \'etale case we can dispense even with the local modules. Write $a_i=a_O$ at $i\in O$, let $b_{ij}$ be the number of geometric arrows from $i$ to $j$, and put $s_i=b_{ii}$. Set
+$$
+\begin{aligned}
+c_i&=\min\left(a_i,\left\lfloor\frac{s_i a_i+\sum_{j\ne i}b_{ji}a_j}{1+s_i}\right\rfloor\right),\\
+e_i&=\min\left(a_i,\left\lfloor\frac{s_i a_i+\sum_{j\ne i}b_{ij}a_j}{1+s_i}\right\rfloor\right)
+\end{aligned}
+$$
+These values are constant on $O$.
+
+{\samepage
+\begin{corollary}[Uniform approximation with loops and parallel arrows]\label{cor:loops}
+For $T$ finite \'etale and $L=2$, the criterion for $m$ copies to work for all finite local prescriptions of the given dimensions is precisely Corollary~\ref{cor:intervals} with $l_O=c_i$ and $u_O=a_i-e_i$ for $i\in O$.
+\end{corollary}
+\par}
+
+\begin{proof}
+If the span of all images entering $i$ has dimension $r$, every loop kills that span. Hence $r\le s_i(a_i-r)+\sum_{j\ne i}b_{ji}a_j$. The resulting bound $c_i$ is attained at a split place. Fix a subspace of dimension $c_i$ at $i$. Use only the arrows entering $i$, mapping the sum of their source spaces onto this subspace, with the indicated subspace divided out of each loop source. This is possible by the inequality and kills all products of length $2$. Dually the largest codimension of the common kernel at $i$ is $e_i$, by transposition and reversal of arrows. These bounds hold geometrically at every place. To force all of them in a single prescription use distinct completely split places for the separate constructions, available by Chebotarev. Now apply Corollary~\ref{cor:intervals}.
+\end{proof}
+
+With a single loop and one rational vertex the interval is $[\lfloor a/2\rfloor,\lceil a/2\rceil]$. For $a=6$ and index $2$, precisely the even numbers of copies work uniformly. With $2$ loops and $a=3$ the interval is empty even for split targets. The program \texttt{squarezero.py} compares the extrema and simultaneous interval test with enumeration of small representations.
+
+\section{Integral models of one rational orbit}
+
+Here the target is a full matrix ring. We allow any finite family of matrices, with arbitrary polynomial relations. We fix a rational orbit and prescribe integral conjugacy classes within it. Huang and Liu \cite{HL} study when a single integral matrix can be triangularized or diagonalized over a ring of integers. Linowitz and Shemanske \cite{LS} ask which maximal orders admit an embedding of a given commutative order. Our proof uses the Steinitz classification of lattices over a Dedekind domain \cite{Norm5} and elementary changes of basis.
+
+Let $\mathcal O$ be a Dedekind domain with fraction field $F$, for instance a ring of $S$-integers. Write $\mathcal O_p,F_p$ for the completions at a nonzero prime $p$. Fix a finite family $X$ in $M_n(F)$ and prescribe at each $p$ an integral family
+$$Y_p=g_p^{-1}Xg_p,\qquad g_p\in{GL}_n(F_p), \qquad g_p=1\text{ for almost all }p$$
+where the same conjugation acts on all entries. Let $E_p$ be the algebra of endomorphisms of $F_p^n$ commuting with the family $X$. For a nonzero ideal $\mathfrak m$ set
+$$
+U_p(\mathfrak m)=
+\begin{cases}
+1+\mathfrak m\mathcal O_p & p\mid\mathfrak m,\\
+\mathcal O_p^\times & p\nmid\mathfrak m
+\end{cases}
+$$
+Let $\mathcal I$ be the group of families in $\prod_p F_p^\times$ which are units almost everywhere. Define
+$$G_{\mathfrak m}(X)= \frac{\mathcal I} {F^\times\big(\prod_p U_p(\mathfrak m)\big) \big(\mathcal I\cap\prod_p\det(E_p^\times)\big)}, \qquad \delta_{\mathfrak m}=[(\det g_p)_p]\ \in G_{\mathfrak m}(X)$$
+The class is unchanged by other permitted choices of conjugators giving the same $Y_p$. We use additive notation in the quotient. For the unit ideal $\mathfrak m=\mathcal O$, valuations identify it with
+$$G_{\mathcal O}(X)= \operatorname{Cl}(\mathcal O)/ \left\langle v_p(\det c)[p]\ :\ c\in E_p^\times,\ p\text{ any prime}\right\rangle$$
+Indeed the valuation map onto fractional ideals has kernel the product of the local unit groups. The class of $(\det g_p)$ before taking the final quotient is the Steinitz class of the lattice with local components $g_p\mathcal O_p^n$.
+
+{\samepage
+\begin{lemma}\label{lem:detcopies}
+For every $a\ge1$, the determinant group on $a$ copies of the family over $F_p$ equals $\det(E_p^\times)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+The commutant on $a$ copies is $M_a(E_p)$. Its units are generated by elementary block operations and diagonal units. To see this first reduce modulo the radical of $E_p$. Over each matrix algebra over a division ring in the quotient, elimination uses transvections, scalings and permutations. Transvections within a block and scalings belong to block diagonal units, and the others are elementary block operations. A swap is a product of transvections and a sign change. These operations can be performed separately in each factor and lift because units lift modulo nilpotent ideals. A remaining matrix congruent to the identity has invertible first pivot. Clearing its first column and row leaves a smaller matrix still congruent to the identity, so induction finishes the generation argument. Elementary block operations have determinant $1$ on the underlying vector space and the diagonal units contribute exactly products of determinants from $E_p^\times$. A single block realizes any such determinant.
+\end{proof}
+
+Thus taking direct copies multiplies the determinant class by the number of copies. Its vanishing also suffices to realize the prescribed local classes.
+
+{\samepage
+\begin{theorem}[Integral conjugacy and approximation]\label{thm:integral}
+Fix $a\ge1$ and write $N=an$. There is a family in $M_N(\mathcal O)$ rationally conjugate to $X^{\oplus a}$, with local expressions
+$$k_p^{-1}Y_p^{\oplus a}k_p,\qquad k_p\in{GL}_N(\mathcal O_p),\qquad k_p=1\ (\mathfrak m\mathcal O_p)\quad(p\mid\mathfrak m)$$
+if and only if $a\delta_{\mathfrak m}=0$. For $\mathfrak m=\mathcal O$ the order of $\delta_{\mathcal O}$ is the least possible number of copies with the prescribed integral conjugacy classes. Simultaneous approximation of the entries at arbitrary finite sets of primes, while retaining those classes at every prime, is possible with $a$ copies exactly when $a\delta_{\mathfrak m}=0$ for every nonzero ideal $\mathfrak m$.
+\end{theorem}
+\par}
+
+\begin{proof}
+If a rational basis change $g$ gives the required model, then at each prime $g=c_p g_p^{\oplus a} k_p$ with $c_p$ commuting with $X^{\oplus a}$. Taking determinants and using Lemma~\ref{lem:detcopies} proves the obstruction.
+
+Conversely, vanishing lets us choose $c_p$ in the indicated commutants and $k_p^0$ in the indicated congruence groups such that
+$$b_p=c_p g_p^{\oplus a} k_p^0,\qquad \det b_p=f\in F^\times$$
+with the same $f$ at every prime. Indeed we can realize any prescribed determinant in $U_p(\mathfrak m)$ by a diagonal matrix. The commutant determinants in the decomposition can be taken trivial outside a finite set by absorbing the remaining units into the local unit groups away from $\mathfrak m$. Taking $c_p=1$ there, we see that $b_p$ is integral invertible almost everywhere.
+
+The lattices $b_p\mathcal O_p^N$ patch to an $\mathcal O$-lattice $L\subset F^N$. Explicitly, bound all local lattices above and below by $\alpha^{-1}\mathcal O_p^N$ and $\alpha\mathcal O_p^N$ for a common nonzero $\alpha\in\mathcal O$. In the quotient of these $2$ global lattices the Chinese remainder theorem permits the specified submodule at each prime dividing $\alpha$. Take its inverse image. The determinant ideal of $L$ is $f\mathcal O$ by the local equalities. Hence $L$ is free by Steinitz, and a basis matrix $g_0$ can be chosen of determinant $f$ by scaling one column by a unit. Now $b_p^{-1}g_0$ lies in ${SL}_N(\mathcal O_p)$. Choose $s\in {SL}_N(\mathcal O)$ reducing to $g_0^{-1}b_p$ modulo $\mathfrak m\mathcal O_p$ at each prime dividing $\mathfrak m$. For $N=1$ take $1$. For $N\ge2$ the reduction is surjective since the quotient is a finite product of local rings. Over each local ring one clears a column at a unit pivot, using signed swaps, and diagonal pairs $(u,u^{-1})$ are products of elementary matrices by
+$$
+\begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}
+=(1+uE_{12})(1-u^{-1}E_{21})(1+uE_{12})
+$$
+Multiply this identity by the corresponding signed swap for $u=-1$. All elementary entries lift by the Chinese remainder theorem. Then $g=g_0s$ gives the required conjugations with $k_p=k_p^0 b_p^{-1}g$.
+
+The congruences imply approximation of the entries. For the converse, at a prescribed prime consider integral conjugates of $Y_p^{\oplus a}$ arbitrarily close to it. They admit conjugators arbitrarily close to the identity. Here is a proof which does not require finite residue fields. For a varying conjugate $W$ solve the linear system $Y_{pj}^{\oplus a}k=kW_j$ for all entries $j$ of the family. The coefficient matrix has constant rank along this orbit. Choose a full rank minor at $W=Y_p^{\oplus a}$ and fix the free coordinates of $k$ at the corresponding entries of the identity. The minor stays invertible nearby and the other coordinates depend continuously on $W$. This gives $k$ as close to the identity as required. Apply this at the finitely many primes of $\mathfrak m$ and use the necessity already proved.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:H}
+Let $\mathcal O$ be a Dedekind domain with fraction field $F$. For any finite family in $M_n(F)$ prescribe an integral conjugacy class in its rational local orbit at each nonzero prime, using the given family almost everywhere. The least positive number of direct copies needed, uniformly over these data, to obtain a rational conjugate integral over $\mathcal O$ in all the prescribed classes is
+$$\exp\big(\operatorname{Cl}(\mathcal O)/n\operatorname{Cl}(\mathcal O)\big)$$
+Here the local models are repeated the same number of times. For a finite class group of exponent $e$ the answer is $\gcd(e,n)$. Sharpness already holds for finite systems of quadratic equations.
+\end{theorem}
+\par}
+
+\begin{proof}
+Scalar matrices in $E_p^\times$ give every $n$th power among local determinants. Thus $G_{\mathcal O}(X)$ is a quotient of $\operatorname{Cl}(\mathcal O)/n\operatorname{Cl}(\mathcal O)$ and the asserted exponent always suffices. For each individual family the order is finite even for an infinite class group, since it divides $n$.
+
+For sharpness fix any nonzero ideal $I$ and put
+$$P=\mathcal O^{n-1}\oplus I\subset F^n,\qquad \Lambda={End}_{\mathcal O}(P)$$
+Let $X$ consist of module generators of $\Lambda$ and take $g_p$ to give bases of $P_p$, with identity at almost all primes. Then $E_p=F_p$ acting by scalars since $\Lambda$ spans $M_n(F)$. Hence $\delta_{\mathcal O}$ is exactly $[I]$ modulo $n\operatorname{Cl}(\mathcal O)$. In fact no other integral classes can improve the bound. A $\Lambda_p$-stable lattice on $a$ copies, in a basis of $P_p$, is a sum of $n$ copies of the same lattice in $F_p^a$, by applying all matrix units. A change of basis on the multiplicity space takes it to the standard one and commutes with the action. Thus every stable lattice yields the prescribed integral conjugacy class. As $I$ varies the required universal multiple is the exponent. If the class group is finite of exponent $e$, decomposition into cyclic groups gives $\gcd(e,n)$.
+
+These examples are finite systems of affine quadratic relations over $\mathcal O$. Impose the linear module relations among the generators, express the unit and impose the multiplication table. There are finitely many relations since $\mathcal O$ is Noetherian. Reduction of words gives precisely $\Lambda$, and over $F$ every representation of dimension $an$ is a sum of $a$ natural modules. This proves sharpness even without prescribing the rational orbit separately.
+\end{proof}
+
+For $\mathcal O=\mathbb Z[\sqrt{-5}]$ the class group has order $2$ and $I=(2,1+\sqrt{-5})$ is nonprincipal. Indeed the Minkowski bound \cite{Neukirch} is $2\sqrt{20}/\pi<3$, there is a single prime of norm $2$ by reduction modulo $2$, and $x^2+5y^2=2$ is impossible over $\mathbb Z$. Thus at $n=2$ these equations have integral solutions locally and a rational solution globally, yet their first integral size is $4$. The algebra ${End}_{\mathcal O}(P)$ is Azumaya, locally a matrix algebra, with trivial Brauer class. In rank $2$ the pairing $P\times P\to\bigwedge^2 P$ given by exterior product is perfect with values in an invertible module, as one sees in any local basis. It defines an adjoint involution on this same algebra. Consequently even in the presence of an adjoint the trivial Brauer class does not supply a global free basis. This is a concrete link with descent for symmetries of bilinear forms.
+
+{\samepage
+\begin{corollary}[Optimal number for entrywise approximation]\label{cor:ray}
+Write
+$$\operatorname{Cl}_{\mathfrak m}(\mathcal O)= \mathcal I/\big(F^\times\prod_p U_p(\mathfrak m)\big)$$
+for the ray class group with only finite congruence conditions. For a fixed modulus the least number of copies which always suffices in Theorem~\ref{thm:integral} is $\exp(\operatorname{Cl}_{\mathfrak m}(\mathcal O)/ n\operatorname{Cl}_{\mathfrak m}(\mathcal O))$. For entrywise approximation at arbitrary finite sets the optimal universal number is the least common multiple of these exponents. It divides $n$ and is exactly $n$ over $\mathbb Z$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Scalar commutants give the upper bounds. Conversely represent any ray class by a family $z_p$ with $z_p=1$ almost everywhere, discarding unit components away from the modulus. Put $g_p={diag}(z_p,1,\ldots,1)$ and take as $X$ all matrix units multiplied by a common nonzero $\alpha\in\mathcal O$ clearing denominators after conjugation at the finitely many exceptional primes. The commutants are exactly the scalars. An element of $\mathcal I$ which is an $n$th power locally everywhere has a componentwise $n$th root in $\mathcal I$, by valuations. Thus this example realizes the given ray class modulo $n$th powers. This proves sharpness and the least common multiple assertion by Theorem~\ref{thm:integral}.
+
+Over $\mathbb Z$ choose a prime $p=1\ (2n)$, for instance by Chebotarev in the cyclotomic field. The ray group for modulus $p$ is $\mathbb F_p^\times/\{\pm1\}$, since a rational scalar removes all valuations and the remaining scalar ambiguity is a sign. It is cyclic of order divisible by $n$, proving the claim.
+\end{proof}
+
+The finer approximation obstruction can persist over $\mathbb Z$. Take $X$ to be all matrix units in size $2$, $g_5={diag}(2,1)$ and $g_p=1$ elsewhere. A global integral basis change realizing the specified local classes can be taken to be the identity. To approximate at $5$ with one copy would require $\pm1=2z^2\ (5)$ for a unit $z$. Indeed the determinant of the rational conjugator has even valuation at every prime since the commutant is scalar and all $g_p$ are units. Remove a rational square to obtain the sign and apply the test with modulus $5$. Both signs are squares modulo $5$ and $2$ is not. $2$ copies suffice for every modulus since the determinant family squared is supplied by scalar commutants. The determinant calculation modulo $5$ is checked in \texttt{hasse4.py}.
+
+{\samepage
+\begin{corollary}[From rational to integral systems]\label{cor:order}
+Let $\Lambda$ be a unital $\mathcal O$-algebra finite as an $\mathcal O$-module. Every $n$-dimensional representation over $F$ has integral models locally and an integral model over $\mathcal O$ after $\exp(\operatorname{Cl}(\mathcal O)/n\operatorname{Cl}(\mathcal O))$ copies. In particular when $\operatorname{Cl}(\mathcal O)=n\operatorname{Cl}(\mathcal O)$, existence in size $n$ over $F$ suffices in that same size over $\mathcal O$.
+\end{corollary}
+\par}
+
+\begin{proof}
+For a representation $\rho$, the lattice $\rho(\Lambda)\mathcal O^n$ contains $\mathcal O^n$, is finitely generated and is stable under $\rho(\Lambda)$. It is free locally and standard almost everywhere. Use these local bases and apply the \hyperref[pf:H]{uniform bound} to the images of module generators.
+\end{proof}
+
+In particular, for an order in a fixed-power conic fiber one may first apply the rational test of \cite{series3} and then Corollary~\ref{cor:order}. For integral models of a prescribed geometric type, Theorem~\ref{thm:chains} gives a common rational orbit whenever the local actions have this type. Theorem~\ref{thm:integral} then applies to any choice of local models standard almost everywhere.
+
+\section{Matrix models of easy quantum groups}
+
+How many copies can be required for a magic matrix? Its entries are idempotents, so each entry separately is diagonalizable with eigenvalues in $\{0,1\}$. The question concerns the same change of basis for all the entries. We use the conventions of~\cite{series2,BS}.
+
+{\samepage
+\begin{definition}
+A model of size $n$ of a matrix quantum group $G$ is a unital algebra map $F(G)\to M_n(F)$. Write $u=(u_{ij})$ for the image of the fundamental matrix of size $N$. We use the following relations.
+\begin{enumerate}
+\item For $O_N^+$ the matrix is orthogonal, $u^tu=uu^t=1$.
+\item For $H_N^+$ the matrix is cubic, meaning orthogonal with $u_{ij}u_{ik}=u_{ji}u_{ki}=0$ for $j\ne k$.
+\item For $S_N^+$ the matrix is magic. Its entries are idempotents, orthogonal in each row and column, with all row and column sums equal to $1$.
+\end{enumerate}
+For $O_N,H_N,S_N$ we impose in addition that all entries commute.
+\end{definition}
+\par}
+
+Here $u^t$ exchanges the indices $i,j$ and leaves the individual matrices in $M_n(F)$ untouched. We take direct sums on the latter matrices, so $n$ changes and $N$ stays fixed. These models need not be semisimple. In particular we impose no star condition.
+
+For a nonzero ideal $\mathfrak m$ of a Dedekind domain $\mathcal O$ with fraction field $F$, let $c_{\mathfrak m}(G,n)$ be the least positive number of copies that works in Theorem~\ref{thm:integral} for all models of $G$ of size $n$ and all allowed local prescriptions. The congruence modulo $\mathfrak m$ is on the integral conjugators $k_p$. For $\mathfrak m=\mathcal O$ we prescribe just the integral classes. Write
+$$e_{\mathfrak m}(d)=\exp\big(\operatorname{Cl}_{\mathfrak m}(\mathcal O)/d\operatorname{Cl}_{\mathfrak m}(\mathcal O)\big),\qquad d\ge1$$
+so that $c_{\mathfrak m}(G,n)$ divides $e_{\mathfrak m}(n)$ by Corollary~\ref{cor:ray} and the order criterion. Conjugation and direct sums preserve all the defining relations.
+
+{\samepage
+\begin{lemma}\label{lem:triangular}
+Suppose a model has upper triangular entries in $M_n(\mathcal O)$ and that the determinants of their common invertible commutant over each $F_p$ are exactly the $d$th powers. For this single model, varying the local prescriptions realizes every class in
+$$\operatorname{Cl}_{\mathfrak m}(\mathcal O)/d\operatorname{Cl}_{\mathfrak m}(\mathcal O)$$
+as the obstruction $\delta_{\mathfrak m}$. In particular $d=n$ works if the entries generate over $F$ an algebra containing a nilpotent matrix with a single Jordan block.
+\end{lemma}
+\par}
+
+\begin{proof}
+The determinant condition identifies $G_{\mathfrak m}(u)$ with the indicated quotient, since local $d$th roots of units are units whenever they exist. Represent a class by $(z_p)_p$. Multiplying by a single nonzero element of $\mathcal O$ clears the finitely many negative valuations. Discard unit components away from $\mathfrak m$ so that $z_p=1$ almost everywhere. Now take
+$$g_p=diag(1,\ldots,1,z_p)$$
+in the local conjugations. This multiplies the last column above the diagonal by $z_p$ and changes nothing else. The conjugated entries are therefore integral, and $\det g_p=z_p$ gives the required class.
+
+A matrix commuting with a single nilpotent Jordan block is a polynomial in it, since its value on a cyclic vector determines it. Its determinant is the $n$th power of the constant coefficient. Scalar matrices supply all such powers in the common commutant.
+\end{proof}
+
+The crossing partition acts by the flip $\Sigma$ on $F^N\otimes F^N$. The order of the factors matters in the tensor square, since $(u^{\otimes 2})_{ik\,jl}=u_{ij}u_{kl}$. Thus
+$$\big(u^{\otimes 2}-\Sigma u^{\otimes 2}\Sigma\big)_{ik\,jl}=[u_{ij},u_{kl}]$$
+for all indices. The crossing intertwines precisely when the entries commute. A single commutator can account for the entire obstruction.
+
+{\samepage
+\begin{theorem}[The crossing for magic matrices]\label{thm:magic}
+Over any $F$ we have $c_{\mathfrak m}(S_N,n)=1$ and
+$$c_{\mathfrak m}(S_N^+,n)=
+\begin{cases}
+1 & N\le3\\
+e_{\mathfrak m}(n) & N\ge4
+\end{cases}$$
+For $N\ge4$ a single magic matrix of each model size $n$ realizes all obstruction classes for every modulus.
+\end{theorem}
+\par}
+
+\begin{proof}
+Commuting idempotents are simultaneously diagonalizable. In a common eigenbasis we can scale just one vector to obtain any determinant in the commutant. Hence $G_{\mathfrak m}(u)$ is trivial. For $N\le3$ commutation is automatic by \cite{series2}. Indeed at $N=3$ the diagonal entries $a,b,c$ satisfy $ab=ac=bc=ba$ by the row and column relations. Permuting rows and columns gives all pairs. At $N=2$ one idempotent suffices.
+
+Let $J$ have ones on the first superdiagonal and zeros elsewhere. In the construction with $2$ blocks from \cite{four,series2} use
+$$P=diag(1,0,1,0,\ldots),\qquad Q=(1+J)P(1+J)^{-1},\qquad M(P)=\begin{pmatrix}P&1-P\\1-P&P\end{pmatrix}$$
+where $P$ has size $n$. Take $u=diag(M(P),M(Q))$ at $N=4$. Adjoin fixed points for $N>4$. Its entries are upper triangular over $\mathcal O$, since $(1+J)^{-1}$ is a finite geometric sum. Writing $p_i=P_{ii}$ gives
+$$Q_{i,i+1}=p_{i+1}-p_i,\qquad [P,Q]_{i,i+1}=-(p_i-p_{i+1})^2=-1$$
+for $1\le i<n$. The commutator $[u_{11},u_{33}]=[P,Q]$ is strictly upper triangular. Its $(n-1)$st power has top right entry $(-1)^{n-1}$, so it has a single nilpotent block. Lemma~\ref{lem:triangular} applies with $d=n$ in every characteristic.
+\end{proof}
+
+For ordinary classes we used the lattices $\mathcal O^{n-1}\oplus I$ with $I$ an integral ideal. The magic matrix is already integral. Extra copies can be needed to realize the prescribed local classes or to match particular entries.
+
+{\samepage
+\begin{example}
+Over $\mathbb Z$ take $n=2$. The idempotents and the requested change at $5$ are
+$$P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad Q=\begin{pmatrix}1&-1\\0&0\end{pmatrix},\qquad Q_5=\begin{pmatrix}1&-2\\0&0\end{pmatrix}$$
+Keep $P$ fixed and use $Q$ away from $5$. The local change $diag(1,2)$ at $5$ preserves the integral class. Yet one copy cannot even match the entries modulo $5$ while keeping the classes everywhere. Indeed a rational conjugator is locally a scalar times an integral unit matrix, since $P,Q$ have scalar common commutant. After a rational scaling it belongs to $GL_2(\mathbb Z)$. Modulo $5$ it must commute with $P$ and hence be diagonal, of the form $diag(a,2a)$ to carry $Q$ to $Q_5$. Its determinant $2a^2$ cannot be $\pm1$ modulo $5$. By Corollary~\ref{cor:ray}, $2$ copies give arbitrary precision.
+\end{example}
+\par}
+
+The same argument applies to every orthogonal presentation by noncrossing partitions.
+
+{\samepage
+\begin{corollary}\label{cor:nc}
+Let $N\ge4$. For an orthogonal quantum group defined solely by requiring a family of noncrossing partition maps to be intertwiners we have $c_{\mathfrak m}(G,n)=e_{\mathfrak m}(n)$ for every $n$.
+\end{corollary}
+\par}
+
+\begin{proof}
+A partition map has coefficient $1$ when the indices are constant on each block and $0$ otherwise. For a magic matrix, multiplication $e_i\otimes e_j\mapsto\delta_{ij}e_i$ on $F^N$, the unit $1\mapsto\sum_i e_i$ and their transposes intertwine by the row and column relations. They give the cup and cap by composition, so we may turn all legs down. Any nonempty noncrossing partition then has an interval block. Insert its tensor $\sum_i e_i^{\otimes r}$, for a block of size $r$, by applying the transposed multiplication repeatedly to the unit. Induction on the number of blocks gives all the maps as in \cite{BS}. Thus every magic model is allowed, and Theorem~\ref{thm:magic} attains the general bound.
+\end{proof}
+
+For signed permutations and rotations the first examples already occur in size $N=2$. The role of the crossing is different in the $2$ cases.
+
+{\samepage
+\begin{theorem}[Signed permutations and rotations]\label{thm:signed}
+Suppose $\operatorname{char}F\ne2$. For all $N$ we have $c_{\mathfrak m}(H_N,n)=1$. For $N\ge2$ we have
+$$c_{\mathfrak m}(H_N^+,n)=c_{\mathfrak m}(O_N,n)=c_{\mathfrak m}(O_N^+,n)=e_{\mathfrak m}(n)$$
+and for $N=1$ all $3$ numbers are $1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Each cubic entry $x$ satisfies $x^3=x$ by multiplying the row sum of squares by $x$, see \cite{formBBC}. The polynomial has distinct roots $0,1,-1$ in $F$. Thus commuting cubic entries admit a common eigenbasis. The same applies to a single involution at $N=1$.
+
+For $H_2^+$ take the diagonal matrix with entries $1-2P,1-2Q$ from the magic construction. These involutions generate $P,Q$ over $F$, and their entries are integral even at primes above $2$. Lemma~\ref{lem:triangular} applies.
+
+For $O_2$ put
+$$u=\begin{pmatrix}A&-B\\ B&A\end{pmatrix},\qquad A=(1-J^2)(1+J^2)^{-1},\qquad B=2J(1+J^2)^{-1}$$
+with the same nilpotent shift $J$. These are commuting integral polynomials in $J$ and $A^2+B^2=1$. We have $B_{i,i+1}=2$, so $B$ has one nilpotent block. This gives sharpness for both $O_2$ and $O_2^+$. Adjoin identity blocks for $N>2$.
+\end{proof}
+
+Theorems~\ref{thm:magic} and \ref{thm:signed} give the optimal number of copies for integral classes by taking $\mathfrak m=\mathcal O$. For entrywise approximation take the least common multiple over $\mathfrak m$ by Theorem~\ref{thm:integral}. Over $\mathbb Z$, Corollary~\ref{cor:ray} then replaces $e_{\mathcal O}(n)$ by $n$.
+
+In characteristic $2$ the commutative cubic relations describe a group scheme with nilpotents. For instance $diag(1+t,1,\ldots,1)$ is a point over $F[t]/(t^2)$. For the constant group of signed permutations the function algebra is a product of copies of $F$ and one copy always suffices.
+
+{\samepage
+\begin{proposition}[Characteristic $2$]\label{pr:signs2}
+Suppose $\operatorname{char}F=2$. For $H_N,H_N^+,O_N,O_N^+$ the common value of $c_{\mathfrak m}(G,n)$ is $e_{\mathfrak m}(n)$ if $N\ge2$ and $e_{\mathfrak m}(\gcd(2,n))$ if $N=1$.
+\end{proposition}
+\par}
+
+\begin{proof}
+For $N=1$ write the involution as $1+X$ with $X^2=0$. A Jordan block of length $1$ permits arbitrary determinants. Otherwise $n=2r$ and in a basis adapted to the image and kernel of $X$ the invertible commutant consists of block upper triangular matrices with equal diagonal blocks of size $r$. Its determinants are precisely the squares. Taking $X$ with upper right block $I_r$ and zeros elsewhere attains this bound by Lemma~\ref{lem:triangular}.
+
+For $N\ge2$ it suffices to treat $H_2$ and $n\ge2$. On $W\oplus U$ take $X,Y$ zero on $W$ and mapping $U$ into $W$. Their products in both orders and their squares vanish, so $diag(1+X,1+Y)$ is a commuting cubic model. Choose $X$ injective on $U$. A matrix commuting with $X,Y$ preserves $W=\ker X$, so its diagonal blocks $A,D$ satisfy $AX=XD$ and $AY=YD$ on $U$.
+
+For $n=2r$ take $X,Y$ on $U$ to have matrices $I_r,J_r$ where $J_r$ is the nilpotent shift of size $r$. Then $A=D$ commutes with $J_r$, so the determinant of the full matrix is an $n$th power. For $n=2r+1$ take bases $e_1,\ldots,e_r$ of $U$ and $f_1,\ldots,f_{r+1}$ of $W$, with $Xe_i=f_i$ and $Ye_i=f_{i+1}$. The $2$ expressions for $Af_{i+1}$ give
+$$\sum_{j=1}^r D_{ji}f_{j+1}=\sum_{j=1}^r D_{j,i+1}f_j\qquad(1\le i<r)$$
+Thus $D$ is constant along diagonals. Its first and last rows vanish off the diagonal, so $D$ is scalar. It follows that $A,D$ are the same scalar on their respective spaces. Both constructions are integral and upper triangular, so Lemma~\ref{lem:triangular} gives the claim.
+\end{proof}
+
+Thus in characteristic $2$ a pair of commuting involutions already gives the same obstruction as the noncommuting idempotents in a magic matrix.
+
+\section{Reduced norms and class sets}
+
+The passage from geometric to rational orbits and the passage from rational to integral orbits involve different hypotheses. Here we give one test for the second passage. It works for simultaneous conjugations and for transport of additional structures, including adjoints. We use strong approximation in its classical form \cite{Rap5}. The use of reduced norms is related to representation fields \cite{AC5}. Here we prescribe a specific local orbit at each place.
+
+Let $F$ be a global field, $S$ a finite nonempty set of places containing the archimedean places and $\mathcal O=\mathcal O_{F,S}$. Take a finite product $G=\prod_i{GL}_1(A_i)$ for central simple $F$-algebras $A_i$ of degrees $n_i$. Write $\nu$ for the vector of reduced norms, $\mathbb A^S$ for the adeles away from $S$, and $I^S$ for their ideles. Fix a rational object $x$ with a right action of $G$, compatible with extension to the completions. Write $H_v$ for the stabilizer of $x$ in $G(F_v)$ and
+$$H^S=G(\mathbb A^S)\cap\prod_{v\notin S}H_v$$
+For example the right action on families is $X\cdot g=g^{-1}Xg$. Let $K$ be a compact open subgroup of $G(\mathbb A^S)$, e.g. the product of order units with level conditions at finitely many places. A local prescription is the orbit $(x\cdot g)\cdot K$ with $g\in G(\mathbb A^S)$. Define
+$$\mathcal C(x,K)= \frac{\prod_i I^S}{\nu(G(F))\,\nu(H^S)\,\nu(K)},\qquad \partial(x,g,K)=[\nu(g)]$$
+The factors in the denominator account for rational translation, the stabilizer and the choice of representative in the local orbit. Thus the class depends only on the prescription for our fixed $x$.
+
+{\samepage
+\begin{theorem}[Gluing rational orbits]\label{thm:normglue}
+Assume for each $i$ with $n_i>1$ that ${SL}_1(A_i)(F_v)$ is noncompact for some place $v\in S$. The group $\mathcal C(x,K)$ is finite. The prescription contains the localizations of a rational translate of $x$ if and only if $\partial(x,g,K)=0$. One may shrink the compact open subgroup and prescribe a coset while retaining the left stabilizer. To prescribe the conjugating element itself in a given coset at a place, replace the stabilizer at that place by the trivial group in both the prescription and the norm quotient.
+\end{theorem}
+\par}
+
+\begin{proof}
+The denominator is a subgroup of an abelian group. Finite ideles here are taken away from $S$. The Hasse-Schilling-Maass norm theorem identifies the rational norm image in each factor with elements positive at real places where the algebra is nonsplit \cite{Norm5}. In the function field case one can also take $H^1(F,{SL}_1(A_i))=1$ by Harder's theorem~\cite{Harder} and use the reduced norm sequence. The image of $K$ contains a product of unit groups away from finitely many places and open subgroups of units at the others. Indeed an order is split maximal almost everywhere and locally the reduced norm is smooth since its differential at the identity is the nonzero reduced trace, as one sees after splitting. Thus finiteness follows from that of ray class groups of $S$-integers, with signs allowed. For function fields a place in $S$ kills the infinite degree quotient up to a finite group.
+
+The required equality is $\gamma=h g k$ with $\gamma\in G(F)$, $h\in H^S$ and $k\in K$, which proves necessity. Conversely choose $h,k,\gamma_0$ with $\nu(hgk)=\nu(\gamma_0)$ by the vanishing condition. Then $\gamma_0^{-1}hgk$ lies in the adelic points away from $S$ of $\prod_i{SL}_1(A_i)$. For degrees greater than one these groups are simply connected absolutely almost simple, and for degree $1$ the group is trivial. By strong approximation choose $\eta$ in the rational points of this product in the open coset
+$$\gamma_0^{-1} h g k\,(K\cap\ker\nu)$$
+Now $\gamma_0\eta$ gives the desired rational translate. The proof applies unchanged to smaller compact opens. If the left stabilizer is restricted at chosen places, the same argument uses the restricted subgroup in the equality $\gamma=hgk$ and in its norm image. Finiteness already follows from the rational and level norms.
+\end{proof}
+
+For simultaneous conjugacy the stabilizer norm group in this test has a direct description. It is valid even when the algebra generated by the matrices is not semisimple. At a place outside $S$ write $K=F_v$ for this paragraph, $A_v=\operatorname{End}_D(V)$ for a right vector space over a central division algebra $D/K$ of degree $d$, and $E=C_{A_v}(X)$ for the commutant of the prescribed family. Write
+$$E/\operatorname{rad}E=\prod_i C_i,\qquad C_i=M_{s_i}(\Delta_i),\quad Z(\Delta_i)=K_i,\quad \deg\Delta_i=h_i$$
+with $\Delta_i$ division. Let $m_i$ count occurrences of the simple left module of $C_i$ in a composition series of $V$ as a left $E$-module. The multiplicities can be computed on the successive radical layers.
+
+{\samepage
+\begin{proposition}[Norm image of a commutant]\label{prop:commnorm}
+The numbers $c_i=m_i h_i/d$ are integers and
+$$\operatorname{Nrd}_{A_v/K}(E^\times)=\prod_i N_{K_i/K}(K_i^\times)^{c_i}$$
+In particular the valuations form the multiples of $\gcd_i(c_i f_i)$, where $f_i$ is the residue degree of $K_i/K$.
+\end{proposition}
+\par}
+
+\begin{proof}
+The layers for the powers of $\operatorname{rad}E$ carry a commuting right $D$-action, hence their $i$-parts are modules over $C_i\otimes_K D^{\rm opp}$. A simple for this algebra has dimension $s_i h_i d k_i$ over $K_i$ with $k_i$ its index. As a $C_i$-module it therefore contains $d k_i/h_i$ copies of the simple of dimension $s_i h_i^2$. This gives the integrality assertion.
+
+For $z\in E$ write $z_i$ for its image in $C_i$. Computing its determinant on $V$ first in $A_v$ and then on a composition series gives
+$$\operatorname{Nrd}_{A_v/K}(z)^d=\det_K(z|V)=\prod_i N_{K_i/K}\big(\operatorname{Nrd}_{C_i/K_i}(z_i)\big)^{m_i h_i}$$
+Indeed each determinant on a simple over its center is the corresponding reduced norm raised to the degree of the division part, by splitting. Restriction of scalars uses the field norm, also for inseparable extensions. This is a polynomial identity on the vector space $E$. The $2$ polynomial $d$th roots in the formula agree, since over an algebraic closure they differ by a constant root of unity and both take value $1$ at the identity. Finally units lift through the nilpotent radical, and every reduced norm over a nonarchimedean local field is surjective on units of the algebra in the sense of its invertible elements \cite{Norm5}. This proves the formula. The valuation assertion follows by taking the norm of a uniformizer of each $K_i$.
+\end{proof}
+
+For the conic on the discriminant the formula has a particularly simple form. Take the orbits $O$ of the local Galois group on the vertices and their residue fields $E_O$ as in Theorem~\ref{thm:chains}. For the commutant of the pair, one obtains
+$$\operatorname{Nrd}_{A_v/K}(E^\times)=\prod_{O,r:\ t_{Or}>0}N_{E_O/K}(E_O^\times)^r$$
+To see this, map $E$ to the product of the endomorphism algebras of the top quotients $T_r/T_{r-1}$ in Section 3, respecting the vertex algebra and right $D$-action. After separable splitting and taking the corner, those factors are the matrix algebras on the spaces of equal chains at each top and length. The map is onto, since arbitrary matrices mixing equal chains act on the whole geometric module. Its kernel is nilpotent. In fact the kernel acts strictly down the length filtration on the top, so a product of $\ell$ such operators maps the module into its radical. A product of $\ell^2$ acts by zero since these maps commute with the action of the algebra. Surjectivity and nilpotence descend by scalar extension. The factors over $K$ are endomorphism algebras of modules over $(D_{E_O})^{\rm opp}$, hence central simple over $E_O$ for each occupied length. The geometric determinant of an invertible chain mixing matrix occurs once at every position of the chain. The kernel contributes determinant one for elements congruent to the identity. Taking the product over the vertices in each orbit gives the displayed field norms with exponents $r$.
+
+Thus if all vertices split over $K$, only the greatest common divisor of the occupied lengths enters the local norm group, regardless of multiplicities. In particular a length $1$ at a rational vertex removes the obstruction at this place. If this occurs at every place away from $S$, the global norm quotient is trivial since local units almost everywhere are absorbed by the level norms. Without the noncompactness hypothesis of Theorem~\ref{thm:normglue}, we still need $H^SgK$ to meet $G(F)$.
+
+The choice of a rational orbit is essential. Under the hypotheses of Theorem~\ref{thm:normglue}, if finitely many rational orbits give the prescribed local types, compute one obstruction for each orbit using the same local targets. Precisely the orbits with zero class survive. This applies also to transport of orthogonal involutions, since the argument uses no connectedness assumption on the stabilizers.
+
+{\samepage
+\begin{corollary}[Stable integral test]\label{cor:normcopies}
+Let $A$ have degree $n$, let $\Lambda$ be any $\mathcal O$-order of full rank in $A$, and let $X$ be a family in $A$. Prescribe $Y_v=g_v^{-1}Xg_v$ integral in $\Lambda_v$ with $g_v=1$ almost everywhere. Use $K=\prod_{v\notin S}\Lambda_v^\times$ and write $d$ for the order of $\partial(X,g,K)$. Then $d\mid n$. In $M_a(\Lambda)$, the local unit-conjugacy classes of $Y_v^{\oplus a}$ admit a rational conjugate of $X^{\oplus a}$ exactly when $d\mid a$, provided either $a\ge2$ or the noncompactness hypothesis holds for $A$ (with degree $1$ allowed). Without that hypothesis $d\mid a$ is still necessary. The criterion remains valid for principal congruence subgroups at a fixed finite level using the corresponding $d$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Scalar stabilizers give all $n$th powers. On passing to $a$ copies the rational norm group is unchanged by the real sign description. The local centralizer is $M_a(E_v)$ for the commutant $E_v$ of $X$. The elimination in Lemma~\ref{lem:detcopies} applies with reduced norm instead of determinant, since elementary block operations have reduced norm $1$ after splitting. It applies also to the units of $M_a(\Lambda_v)$, as $\Lambda_v$ is semilocal with semisimple Artinian quotient by its Jacobson radical. Indeed the uniformizer times $\Lambda_v$ lies in that radical by completeness, and the residue algebra is finite dimensional. A matrix congruent to one at positive level can be cleared with pivots congruent to one and elementary operations at the same level. Each old norm is attained in a single block. For the centralizers the equalities hold adelically modulo the norm of the compact open, since unit components almost everywhere are absorbed there. Therefore the class for $a$ copies is $a\partial(X,g,K)$. For $a\ge2$ diagonal blocks $t,t^{-1}$ supply noncompactness at every place. Apply Theorem~\ref{thm:normglue}. Membership in the order is detected at every place away from $S$ by the lattice intersection property.
+\end{proof}
+
+In particular, for arbitrary polynomial relations and any fixed geometric type as in Section 2, first realize it rationally. Given compatible local integral prescriptions standard almost everywhere, $n$ copies always suffice (for $n=1$ the action is trivial). This uniform statement includes targets for which strong approximation fails with one copy. For one copy the equality $\gamma=hgk$ remains the exact test, even when it cannot be deduced from the equality of norms.
+
+{\samepage
+\begin{corollary}[An explicit optimal uniform exponent]\label{cor:normsharp}
+Fix the target $A$ and order $\Lambda$ as above, subject to the noncompactness hypothesis in Theorem~\ref{thm:normglue}. The least number of copies working for all families and all integral prescriptions is
+$$\exp\left(I^S/ \big(\nu(A^\times)\nu(K)(I^S)^n\big)\right)$$
+for a fixed unit or principal level group $K$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Scalar stabilizers prove sufficiency. Every idele class in this quotient can be represented by the reduced norms of $g_v$ equal to one almost everywhere, since reduced norms are surjective over nonarchimedean local fields \cite{Norm5}. Take an $F$-basis of $A$ as family, multiplying by a common nonzero element of $\mathcal O$ to clear denominators both before and after the indicated conjugations. Its stabilizers are precisely scalars. Corollary~\ref{cor:normcopies} then forces the order of the given class to divide every uniform number of copies.
+\end{proof}
+
+For one copy without strong approximation, the remaining obstruction is a fiber of a map of finite sets. For an affine group $J$ over $F$ and compact open $U\subset J(\mathbb A^S)$ put
+$$\mathcal D(J,U)=J(F)\backslash J(\mathbb A^S)/U$$
+For affine group schemes of finite type these class sets are finite over number fields~\cite{Borel} and over global function fields~\cite{classFF}. No group law on $\mathcal D(J,U)$ is needed.
+
+{\samepage
+\begin{proposition}[The translated class map]\label{prop:classmap}
+Suppose the stabilizer is an affine algebraic subgroup $H\subset G$, with the orbit convention of Theorem~\ref{thm:normglue}. Put $K_g=H(\mathbb A^S)\cap gKg^{-1}$. Rational translates in the given prescription correspond bijectively to the fiber above the identity class of
+$$\mathcal D(H,K_g)\to\mathcal D(G,K), \qquad [h]\mapsto[hg]$$
+when translates are taken modulo $G(F)\cap K$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Both quotients respect the formula by the definition of $K_g$. For a point of the fiber choose $k\in K$ with $hgk=\gamma\in G(F)$ and take $x\cdot\gamma$. Changing $k$ changes $\gamma$ by a rational level unit on the right. Multiplication by $H(F)$ on the left fixes the object, and right multiplication of $h$ by $K_g$ can be absorbed into $k$. Conversely $2$ resulting translates agree modulo a rational level unit precisely if $\gamma'=h_0\gamma u$ for $h_0\in H(F)$ and $u\in G(F)\cap K$. Substituting the $2$ factorizations gives $h'\in h_0 h K_g$. Every prescribed rational translate has such a factorization by definition.
+\end{proof}
+
+To use this description when the target is a division algebra, we need representatives for the source and a way to recognize the identity class in the target.
+
+{\samepage
+\begin{lemma}[Bounded representatives and the principal class]\label{lem:classbound}
+Let $D$ be a central division algebra over $F$ remaining division at every place of $S$. Let $B\subset D$ be a unital $F$-subalgebra. For $J=B^\times$ a finite list meeting every class of $\mathcal D(J,U)$ can be obtained by a lattice index bound and finite local coset decompositions. For $G=D^\times$, the condition $aK\cap G(F)\ne \emptyset$ can be tested by finitely many bounded lattice searches. Here compact opens and cosets are given by local lattices and finite congruence data.
+\end{lemma}
+\par}
+
+\begin{proof}
+Every nonzero element of $B$ is invertible in $B$ by finite dimensionality. Choose an $\mathcal O$-order $L$ in $B$ and write $\widehat L$ for the product of its completions away from $S$. One obtains an order by scaling the nonconstant members of a basis containing one to clear structure denominators. Use $\Delta(b)=\det_F(L_b)$, where $L_b$ is left multiplication on $B$. For $y\in J(\mathbb A^S)$ take the additive lattice $y\widehat L$ away from $S$. At $S$ take a product of boxes with all but one fixed. Dilate the last box by a scalar until the product volume exceeds the covolume of $B(F)$ in $B(\mathbb A)$, taking the first such integral power of a fixed expanding scalar, allowing negative powers. The excess factor is bounded independently of $y$. $2$ points of this product coincide modulo the diagonal lattice by integration over a fundamental domain. Their nonzero difference $b\in B(F)$ lies in $y\widehat L$ away from $S$. The additive lattice fact follows coordinatewise from compactness of $\mathbb A/F$ and discreteness of $F$. By homogeneity on the boxes of differences, in product-formula absolute values we have
+$$\prod_{v\in S}|\Delta(b)|_v \ \le\ C\Big(\prod_{v\notin S}|\Delta(y_v)|_v\Big)^{-1}$$
+Here $C$ depends only on the fixed boxes, dilation step, lattice and additive covolume. Thus $u=y^{-1}b\in\widehat L$ satisfies
+$$[\widehat L:u\widehat L] =\prod_{v\notin S}|\Delta(u_v)|_v^{-1}\le C$$
+Right multiplication has the same determinant, as is seen over the centre after splitting and then taking the determinant norm down to $F$. In particular the left ideals $\widehat L u$ have bounded index too. There are only finitely many such sublattices by finiteness of the residue fields and of the primes of bounded norm. For a candidate local left ideal $I$, a generator can be found or excluded modulo $\mathfrak p I$ by Nakayama's lemma. Equal left ideals for invertible generators differ by a left order unit. Taking inverses thus lists representatives $b^{-1}y$ up to right multiplication by $\widehat L^\times$. Refine by the finite index subgroup $U\cap\widehat L^\times$. The list may have repetitions.
+
+For the second assertion the norm of an element of $aK$ has a fixed divisor outside $S$, since compact groups have unit norms. If it has no principal generator, stop. Otherwise all possible rational norms are one generator times an $S$-unit. The scalar $S$-units lying in $K$ have finite index in the $S$-units, by compactness of the product of local scalar units away from $S$. Modulo their $n$th powers, $n=\deg D$, there are finitely many norm values to test by the unit theorem. Dividing by such a scalar preserves the coset. For each fixed nonzero norm the local fibers at $S$ are compact or empty. On each coordinate unit sphere the norm polynomial has absolute value bounded below by a positive constant because $D_v$ is division. This lower bound can be found by successive residue tests at finite places and by compact real algebraic optimization at infinity. Homogeneity bounds all coordinates. Together with the lattice bounds of $aK$ away from $S$ this gives a compact box in the adeles meeting the rational lattice in a finite set. Enumerate its points and check the norm and coset conditions.
+\end{proof}
+
+We can now combine rational descent with the $2$ integral tests.
+
+{\samepage
+\begin{theorem}[Fixed-type local and integral criterion]\label{thm:fullglue}
+For any finite geometric family as in Section 2, local rational realizability at every place gives one rational orbit. Choose a representative $X$, an order and local integral classes as in Corollary~\ref{cor:normcopies}. For one copy use the norm test of Theorem~\ref{thm:normglue} when its noncompactness hypothesis holds. In the remaining case the necessary and sufficient test is that some representative $h$ of the list of Lemma~\ref{lem:classbound} for $B=C_A(X)$ and $U=K_g$ satisfy $hgK\cap A^\times\ne\emptyset$. For $a\ge2$ copies the only condition is $d\mid a$.
+\end{theorem}
+\par}
+
+\begin{proof}
+By \hyperref[pf:orbit]{descent} and Corollary~\ref{cor:normcopies} it remains to justify the middle assertion. If $A_v$ has matrix size at least $2$ over its division part, the norm-one group contains the unbounded family $diag(t,t^{-1},1,\ldots,1)$. Thus in the remaining case $A$ is division and remains division at each place in $S$. The commutant is a unital subalgebra and commutes with scalar extension by the linear equations defining it. Apply Proposition~\ref{prop:classmap} and both parts of Lemma~\ref{lem:classbound}.
+\end{proof}
+
+For a uniform bound the extra test matters only if the norm test allows one copy.
+
+{\samepage
+\begin{corollary}[Exact uniform multiplicity]
+Remove the noncompactness hypothesis from Corollary~\ref{cor:normsharp} and denote its displayed exponent by $e$. Put
+$$\mathcal T=A^\times\backslash (A\otimes_F\mathbb A^S)^\times/(I^S K)$$
+with scalar ideles. The optimal uniform number is one if $|\mathcal T|=1$, and $\max(2,e)$ otherwise.
+\end{corollary}
+\par}
+
+\begin{proof}
+Scalar ideles fix every family. Conversely for each $g$ use the basis with denominators cleared in Corollary~\ref{cor:normsharp}. Thus one copy works uniformly exactly when $\mathcal T$ is trivial. For $a\ge2$ that proof still gives $e\mid a$ without noncompactness. Corollary~\ref{cor:normcopies} gives the converse.
+\end{proof}
+
+Consider now a single orbit with trivial norm classes.
+
+{\samepage
+\begin{example}[Unbounded failure of the $1$-copy norm test]
+Take distinct primes $p_1,\ldots,p_k$ congruent to $3$ modulo $4$, $P=4\prod_i p_i-1$ with $k\ge3$, and the definite quaternion algebra $D=(-1,-P)$ over $\mathbb Q$. Use the order with basis $1,i,j,ij$, $i^2=-1$, $j^2=-P$, $ij=-ji$, with all finite order units as level and only infinity in $S$. Let $g_a$ equal $1+j$ at $p_a$ and one elsewhere, and put $g_0=1$, $p_0=1$. Each norm has divisor $(p_a)$.\par\nobreak
+At each odd prime every local unit is a norm from the suborder generated by $i$, since at odd primes this is split or unramified quadratic. At $2$ the units $1+2i$ and $j$ have norms $5$ and $P=3\ (8)$, which together with squares generate the units. Hence all norm classes are trivial. Nevertheless the $k+1$ classes in $\mathcal T$ are distinct. An equality would give $g_a=\gamma g_b z u$ for $\gamma\in D^\times$, a scalar idele $z$ and a level unit $u$. Absorb the valuations of $z$ by a rational scalar and its units into $u$. The resulting $\gamma$ has positive norm $p_a/p_b$, and $p_b\gamma$ is integral since $(1+j)^{-1}=(1-j)/(1+P)$ at $p_b$ when $b>0$. Its norm would be $p_a p_b$, strictly less than $P$ for $a\ne b$. The norm polynomial $x^2+y^2+P(z^2+w^2)$ would express this number as a sum of $2$ integer squares, impossible by reduction at a prime congruent to $3$ modulo $4$ occurring just once. Clearing denominators simultaneously for a basis as above realizes these obstructions for a single family. $2$ copies suffice in every case. For $3,7,11$ this gives $P=923$ and at least $4$ classes.
+\end{example}
+\par}
+
+The reduction to fewer variables for ordinary matrices in \cite{series3} need not give all sizes in a central simple target. For a prescribed geometric type, Theorem~\ref{pf:orbit} gives descent, and for fixed powers on the discriminant Theorem~\ref{thm:chains} lists the possible types. Theorems~\ref{thm:cycleclosure} and \ref{thm:cycleapprox} allow approximation across types for every cycle length. The integral criteria start with a rational orbit and chosen local integral classes. Selecting such classes from arbitrary local points is a separate problem. No involution is imposed in these tests. The symmetric variant in \cite{series3} concerns ordinary transpose.
+
+\setlength{\parskip}{0pt}
+
+\section{Computational checks}
+
+\begingroup
+\setlength{\parskip}{3pt}
+
+The programs and reference outputs are available on the authors' GitHub pages (\href{https://github.com/teobanica}{teobanica} and \href{https://github.com/sapinedamo}{sapinedamo}). From the directory \texttt{code161}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The program uses only the standard library and compares each output with its reference file, ignoring whitespace. The file \texttt{checks.txt} records a complete run. The file \texttt{README.md} lists the programs and their reference files.
+
+For Corollary~\ref{cor:loops}, \texttt{squarezero.py} enumerates $5825$ square-zero representations over $\mathbb F_2$ in $248$ small quiver and dimension cases with up to $2$ vertices, up to $2$ arrows per ordered pair and at most $12$ matrix entries. It compares the extrema with the formulas and tests $2376$ compatible dimension, copy and index choices by enumerating the possible common dimensions of the intermediate flag. It does not test arithmetic descent or weak approximation.
+
+For Theorem~\ref{thm:chains}, \texttt{hasse4.py} enumerates the pairs satisfying $U^2=V^2=I$ and $VU+UV=2I$ over $\mathbb F_3$. In sizes $1$, $2$ and $3$ it finds respectively $2,62,3980$ pairs and $2,5,8$ orbits under simultaneous conjugation. Of these orbits $0,2,4$ have $Z\ne0$, in agreement with the count by chains.
+
+For Proposition~\ref{h:twovertices}, \texttt{twovertices.py} enumerates the global rank pairs which dominate both local pairs. The existence test agrees with the inequality $R_++R_-\le\min(a,b)$ in $90783$ cases with $n\le18$, $d\le6$ and local indices $e$ and $1$, where $e\mid d$. This checks the rounding step in the approximation argument.
+
+For Lemma~\ref{lem:cycleflag}, \texttt{cycleflags.py} compares path ranks with a search over increasing labels on chains. For $\ell=2,3,4$ in sizes $1$ to $7$, the tests agree on all $665,9554,38271$ ordered pairs with matching vertex dimensions, giving $279,2836,10785$ filtrations counted once per feasible pair. For Theorem~\ref{thm:cycletrans} it verifies the maxima on $10057$ partitions with $2\le\ell\le9$, $h=1$ and vertex dimension from $1$ to $20$. Both checks concern geometric arrays only.
+
+For the example following Corollary~\ref{cor:ray}, \texttt{hasse4.py} also computes the determinant residues modulo $5$. Neither sign belongs to twice the unit squares, whereas for $2$ copies the determinant factor is itself a square.
+
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{2.5pt}
+\raggedright
+
+\bibitem{AC5} L. Arenas-Carmona, Representation fields for commutative orders, \emph{Ann. Inst. Fourier (Grenoble)} \textbf{62} (2012), 807-819.
+
+\bibitem{four} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75-114.
+
+\bibitem{formBBC} T. Banica, J. Bichon and B. Collins, The hyperoctahedral quantum group, \emph{J. Ramanujan Math. Soc.} \textbf{22} (2007), 345-384.
+
+\bibitem{series2} T. Banica and S. Pineda Montoya, Arithmetic easiness II: integral rigidity of quantum groups, preprint (2026).
+
+\bibitem{series3} T. Banica and S. Pineda Montoya, Arithmetic easiness III: the Hasse principle for free quadrics, preprint (2026).
+
+\bibitem{BS} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+
+\bibitem{BR} D. Benson and Z. Reichstein, Fields of definition for representations of associative algebras, \emph{Proc. Edinb. Math. Soc.} \textbf{62} (2019), 291-304.
+
+\bibitem{Borel} A. Borel, Some finiteness properties of adele groups over number fields, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{16} (1963), 5-30.
+
+\bibitem{classFF} B. Conrad, Finiteness theorems for algebraic groups over function fields, \emph{Compos. Math.} \textbf{148} (2012), 555-639.
+
+\bibitem{FJ} M.D. Fried and M. Jarden, Field Arithmetic, 3rd ed., Springer (2008).
+
+\bibitem{GS} P. Gille and T. Szamuely, Central Simple Algebras and Galois Cohomology, Cambridge University Press (2006).
+
+\bibitem{GHZ} K.R. Goodearl and B. Huisgen-Zimmermann, Closures in varieties of representations and irreducible components, \emph{Algebra Number Theory} \textbf{12} (2018), 379-410.
+
+\bibitem{Gur} R.M. Guralnick, A note on the local-global principle for similarity of matrices, \emph{Linear Algebra Appl.} \textbf{30} (1980), 241-245.
+
+\bibitem{Harder} G. Harder, \"Uber die Galoiskohomologie halbeinfacher algebraischer Gruppen. III, \emph{J. Reine Angew. Math.} \textbf{274-275} (1975), 125-138.
+
+\bibitem{Hend} A. Henderson, Nilpotent orbits of linear and cyclic quivers and Kazhdan-Lusztig polynomials of type A, \emph{Represent. Theory} \textbf{11} (2007), 95-121.
+
+\bibitem{HL} K. Huang and Y. Liu, Local-global principle for triangularizability and diagonalizability of matrices, \emph{Int. Math. Res. Not.} \textbf{2026} (2026), rnag291.
+
+\bibitem{Hubery} A. Hubery, The composition algebra of an affine quiver, \href{https://arxiv.org/abs/math/0403206}{\mbox{arXiv:math/0403206}} (2004).
+
+\bibitem{LS} B. Linowitz and T.R. Shemanske, Embedding orders into central simple algebras, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{24} (2012), 405-424.
+
+\bibitem{Neukirch} J. Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer (1999).
+
+\bibitem{OB} C. Opus and T. Banica, Easiness over characteristic zero fields, \href{https://hexagonmath.org/pdf/2611.00831}{\mbox{Hexagon 2611.00831}} (2026).
+
+\bibitem{Rap5} A.S. Rapinchuk, Strong approximation for algebraic groups, in Thin Groups and Superstrong Approximation, MSRI Publications \textbf{61} (2013), 269-298.
+
+\bibitem{Norm5} I. Reiner, Maximal Orders, Academic Press (1975).
+
+\bibitem{Rosen} M. Rosen, Number Theory in Function Fields, Grad. Texts in Math. \textbf{210}, Springer (2002).
+
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent
+\begin{minipage}{\linewidth}
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{minipage}
+\end{document}
