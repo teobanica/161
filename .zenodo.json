@@ -1,0 +1,22 @@
+{
+  "title": "Arithmetic easiness IV: approximation and integral orbits",
+  "description": "We prove descent and weak approximation for fixed geometric orbits of matrix families over global fields. We determine the optimal number of copies for integral conjugacy and apply it to matrix models of easy quantum groups. This release includes the 36-page preprint, LaTeX source, programs and reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "Weak approximation",
+    "free conic",
+    "integral orbit",
+    "easy quantum group"
+  ]
+}
